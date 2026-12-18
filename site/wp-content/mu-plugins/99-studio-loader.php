@@ -18,7 +18,7 @@
 		if ( ! defined( 'WP_ENVIRONMENT_TYPE' ) ) define( 'WP_ENVIRONMENT_TYPE', 'local' );
 
 		$studio_mu_plugins_dir = 'C:\\Users\\tharman1\\.studio\\mu-plugins\\8db2c6ac0f592d75';
-		if ( ! defined( 'STUDIO_SITE_ID' ) ) define( 'STUDIO_SITE_ID', '52dd5bf4-ce9a-43c2-8f4f-256ae35c2928' );
+		if ( ! defined( 'STUDIO_SITE_ID' ) ) define( 'STUDIO_SITE_ID', 'e7b41115-1403-4a51-b933-99be74505124' );
 
 		if ( is_dir( $studio_mu_plugins_dir ) ) {
 			$files = glob( $studio_mu_plugins_dir . '/*.php' );
