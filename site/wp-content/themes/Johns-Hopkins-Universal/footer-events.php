@@ -3,7 +3,6 @@
     <div class="container">
       <div class="row">
         <div class="col-lg-12 col-sm-12 mr-auto navbar-brand"></div>
-        <!--div class="col-lg-5 col-sm-12 ml-auto navbar-sub-brand"><a href="http://tic.jh.edu" target="blank">Designed &amp; Developed by The Johns Hopkins Technology Innovation Center</a></div-->
       </div>
     </div>
 </footer>
@@ -17,16 +16,11 @@
 			})
 		});
 	</script>
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-S9PKJVCGPV"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-S9PKJVCGPV');
-</script>
+<?php
+// Analytics is rendered globally by header.php using the Site Profile ACF
+// settings (GTM / GA4 / UA) and the global environment configuration.
+// Keep environment/site-specific IDs out of templates.
+?>
 
 <!-- <script type="text/javascript" src="<!--?php bloginfo('stylesheet_directory'); ?>/change_calendar_api_response.json"></script>-->
 <script>

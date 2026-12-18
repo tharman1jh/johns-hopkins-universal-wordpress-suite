@@ -754,6 +754,8 @@ function my_acf_add_local_field_groups() {
 					'operator' => '==',
 					'value' => 'front-page.php',
 				),
+			),
+			array(
 				array(
 					'param' => 'page_template',
 					'operator' => '==',
@@ -764,7 +766,7 @@ function my_acf_add_local_field_groups() {
 				array(
 					'param' => 'page_type',
 					'operator' => '==',
-					'value' => 'front_page'
+					'value' => 'front_page',
 				),
 			),
 		),
@@ -1455,7 +1457,7 @@ function my_acf_add_local_field_groups() {
 			'save_other_choice' => 0,
 		),
 		array(
-			'key' => 'field_6595c523063ed',
+			'key' => 'field_6595c523074fd',
 			'label' => 'CTA Button Placement (Medium Banner)',
 			'name' => 'call_to_action_location_no_banner',
 			'aria-label' => '',
@@ -1727,9 +1729,16 @@ function my_acf_add_local_field_groups() {
 		'location' => array(
 			array(
 				array(
-					'param' => 'post_id',
+					'param' => 'page_template',
 					'operator' => '==',
-					'value' => '6',
+					'value' => 'front-page.php',
+				),
+			),
+			array(
+				array(
+					'param' => 'page_template',
+					'operator' => '==',
+					'value' => 'index.php',
 				),
 			),
 			array(
@@ -1756,13 +1765,40 @@ function my_acf_add_local_field_groups() {
 		'title' => 'Google Analytics Settings',
 		'fields' => array(
 			array(
+				'key' => 'field_62acd687e83ef',
+				'label' => 'I am using Google Tag Manager',
+				'name' => 'i_am_using_google_tag_manager',
+				'type' => 'true_false',
+				'instructions' => 'Enable this if your site uses a Google Tag Manager container. Otherwise select a Google Analytics tag type below.',
+				'required' => 0,
+				'conditional_logic' => 0,
+				'wrapper' => array(
+					'width' => '',
+					'class' => '',
+					'id' => '',
+				),
+				'message' => '',
+				'default_value' => 0,
+				'ui' => 1,
+				'ui_on_text' => '',
+				'ui_off_text' => '',
+			),
+			array(
 				'key' => 'field_62acd740e83f0',
 				'label' => 'Google Property ID',
 				'name' => 'google_tag_manager',
 				'type' => 'text',
 				'instructions' => '',
 				'required' => 1,
-				'conditional_logic' => 0,
+				'conditional_logic' => array(
+					array(
+						array(
+							'field' => 'field_62acd687e83ef',
+							'operator' => '==',
+							'value' => '1',
+						),
+					),
+				),
 				'wrapper' => array(
 					'width' => '',
 					'class' => '',
@@ -1775,13 +1811,82 @@ function my_acf_add_local_field_groups() {
 				'maxlength' => '',
 			),
 			array(
+				'key' => 'field_62acd980e83f3',
+				'label' => 'I am using one of these Google Analytics tags',
+				'name' => 'which_are_you_using',
+				'type' => 'select',
+				'instructions' => '',
+				'required' => 0,
+				'conditional_logic' => array(
+					array(
+						array(
+							'field' => 'field_62acd687e83ef',
+							'operator' => '!=',
+							'value' => '1',
+						),
+					),
+				),
+				'wrapper' => array(
+					'width' => '',
+					'class' => '',
+					'id' => '',
+				),
+				'choices' => array(
+					'Select which analytics tag...' => 'Select which analytics tag...',
+					'Google Analytics 4 (G-)' => 'Google Analytics 4 (G-)',
+					'Universal Analytics (UA-)' => 'Universal Analytics (UA-)',
+				),
+				'default_value' => false,
+				'allow_null' => 0,
+				'multiple' => 0,
+				'ui' => 0,
+				'return_format' => 'value',
+				'ajax' => 0,
+				'placeholder' => '',
+			),
+			array(
 				'key' => 'field_62acd84fe83f1',
 				'label' => 'Google Analytics 4 ID',
 				'name' => 'google_analytics_4_id',
 				'type' => 'text',
 				'instructions' => '',
 				'required' => 0,
-				'conditional_logic' => 0,
+				'conditional_logic' => array(
+					array(
+						array(
+							'field' => 'field_62acd980e83f3',
+							'operator' => '==',
+							'value' => 'Google Analytics 4 (G-)',
+						),
+					),
+				),
+				'wrapper' => array(
+					'width' => '',
+					'class' => '',
+					'id' => '',
+				),
+				'default_value' => '',
+				'placeholder' => 'XXXXXXXXXX',
+				'prepend' => 'G-',
+				'append' => '',
+				'maxlength' => '',
+			),
+			array(
+				'key' => 'field_62acd911e83f2',
+				'label' => 'Universal Analytics ID',
+				'name' => 'universal_analytics_id',
+				'type' => 'text',
+				'instructions' => '',
+				'required' => 0,
+				'conditional_logic' => array(
+					array(
+						array(
+							'field' => 'field_62acd980e83f3',
+							'operator' => '==',
+							'value' => 'Universal Analytics (UA-)',
+						),
+					),
+				),
 				'wrapper' => array(
 					'width' => '',
 					'class' => '',
@@ -1789,7 +1894,7 @@ function my_acf_add_local_field_groups() {
 				),
 				'default_value' => '',
 				'placeholder' => 'XXXXXXX',
-				'prepend' => 'G-',
+				'prepend' => 'UA-',
 				'append' => '',
 				'maxlength' => '',
 			),

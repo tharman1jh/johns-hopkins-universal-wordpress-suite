@@ -93,6 +93,9 @@ function text_domain_register_required_plugins() {
 	);
 	tgmpa( $plugins, $config );
 }
+/* ========== Environment helpers (local/dev/test/prod) ========== */
+require_once get_template_directory() . '/includes/environment.php';
+
 /* ========== Silent install bundled plugins (one-time, on theme activation) ========== */
 function jhu_uwpt_silent_install_bundled_plugins()
 {
@@ -439,6 +442,39 @@ function load_js()
 	wp_register_script('customjs', get_template_directory_uri().'/assets/js/script.js', array('jquery'), 1, true);
 	wp_enqueue_script('customjs');
 	wp_register_script('customJHjs', get_stylesheet_directory_uri().'/assets/js/custom-scripts.js', array('jquery'), 1, true);
+	$jhu_env = function_exists( 'jhu_get_environment_config' ) ? jhu_get_environment_config() : array(
+		'env' => ( defined( 'WP_ENVIRONMENT_TYPE' ) ? WP_ENVIRONMENT_TYPE : 'production' ),
+		'baseUrl' => home_url(),
+		'siteUrl' => home_url(),
+	);
+	$jhu_env['host'] = function_exists( 'jhu_get_request_host' ) ? jhu_get_request_host() : ( isset($_SERVER['HTTP_HOST']) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '' );
+	$jhu_env['themeUrl'] = get_template_directory_uri();
+	$jhu_env['stylesheetUrl'] = get_stylesheet_directory_uri();
+	$jhu_env['isRegistrar'] = function_exists( 'jhu_host_matches' ) ? jhu_host_matches( 'registrar' ) : ( strpos( site_url(), 'registrar' ) !== false );
+	wp_localize_script( 'customJHjs', 'JHU_ENV', $jhu_env );
+
+	// Registrar academic calendar settings (ported; env-agnostic host match).
+	// Table/feature IDs differ by environment (test/prod have separate DBs), so
+	// read per-site option first, then allow env/constant override.
+	if ( ! empty( $jhu_env['isRegistrar'] ) ) {
+		$table_id = get_option( 'academic_calendar_table_id', '' );
+		$env_table_id = '';
+		if ( defined( 'JHU_ACADEMIC_CALENDAR_TABLE_ID' ) && JHU_ACADEMIC_CALENDAR_TABLE_ID ) {
+			$env_table_id = (string) JHU_ACADEMIC_CALENDAR_TABLE_ID;
+		} else {
+			$env_val = getenv( 'JHU_ACADEMIC_CALENDAR_TABLE_ID' );
+			if ( is_string( $env_val ) && $env_val !== '' ) {
+				$env_table_id = $env_val;
+			}
+		}
+		if ( $env_table_id !== '' ) {
+			$table_id = $env_table_id;
+		}
+		if ( ! is_string( $table_id ) || $table_id === '' ) {
+			$table_id = 'tablepress-44';
+		}
+		wp_localize_script( 'customJHjs', 'academicCalendarSettings', array( 'tableId' => sanitize_text_field( $table_id ) ) );
+	}
 	wp_enqueue_script('customJHjs');
 	wp_register_script('errigal-menu', get_template_directory_uri().'/assets/js/menu.min.js', array('jquery'), 1, true);
 	wp_enqueue_script('errigal-menu');

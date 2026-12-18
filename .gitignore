@@ -7,3 +7,7 @@
 /site/wp-content/database/.ht.sqlite-shm
 /site/wp-content/database/.ht.sqlite-wal
 .opencode
+
+# Local machine-specific Studio loader config (do not commit)
+/site/wp-content/mu-plugins/99-studio-loader.local.php
+/site/wp-content/mu-plugins/99-studio-loader.local.json

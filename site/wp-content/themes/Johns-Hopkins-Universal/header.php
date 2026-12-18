@@ -8,10 +8,58 @@
  */
 $displaySettingsPage = get_page_by_path( 'display-settings', '', 'page' );
 $postTilesSettingsPage = get_page_by_path( 'post-tiles-settings', '', 'page' );
+$siteProfilePage       = get_page_by_path( 'site-profile', '', 'page' );
+
+$gtm_id            = ( $siteProfilePage && function_exists( 'get_field' ) ) ? get_field( 'google_tag_manager', $siteProfilePage->ID ) : '';
+$ga4_id            = ( $siteProfilePage && function_exists( 'get_field' ) ) ? get_field( 'google_analytics_4_id', $siteProfilePage->ID ) : '';
+$ua_id             = ( $siteProfilePage && function_exists( 'get_field' ) ) ? get_field( 'universal_analytics_id', $siteProfilePage->ID ) : '';
+$use_gtm           = ( $siteProfilePage && function_exists( 'get_field' ) ) ? (bool) get_field( 'i_am_using_google_tag_manager', $siteProfilePage->ID ) : false;
+$analytics_choice  = ( $siteProfilePage && function_exists( 'get_field' ) ) ? (string) get_field( 'which_are_you_using', $siteProfilePage->ID ) : '';
+$jhu_env           = function_exists( 'jhu_get_site_environment' ) ? jhu_get_site_environment() : ( defined( 'WP_ENVIRONMENT_TYPE' ) ? WP_ENVIRONMENT_TYPE : 'production' );
+
+// Default to GTM when a GTM ID exists and the legacy toggle field is unset/unused.
+if ( ! $use_gtm && ! empty( $gtm_id ) && empty( $analytics_choice ) ) {
+	$use_gtm = true;
+}
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
 <head>
+<?php if ( $use_gtm && ! empty( $gtm_id ) ) : ?>
+	<!-- Google Tag Manager -->
+	<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+	})(window,document,'script','dataLayer','GTM-<?php echo esc_js( $gtm_id ); ?>');</script>
+	<!-- End Google Tag Manager -->
+<?php elseif ( $analytics_choice === 'Google Analytics 4 (G-)' && ! empty( $ga4_id ) ) : ?>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-<?php echo esc_attr( $ga4_id ); ?>"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+		gtag('config', 'G-<?php echo esc_js( $ga4_id ); ?>');
+	</script>
+<?php elseif ( $analytics_choice === 'Universal Analytics (UA-)' && ! empty( $ua_id ) ) : ?>
+	<script>
+		(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+		(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+		m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+		})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+		ga('create', 'UA-<?php echo esc_js( $ua_id ); ?>', 'auto');
+		ga('send', 'pageview');
+	</script>
+<?php elseif ( ! empty( $ga4_id ) && empty( $analytics_choice ) && ! $use_gtm ) : ?>
+	<!-- Legacy fallback: GA4 ID configured without selector -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-<?php echo esc_attr( $ga4_id ); ?>"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+		gtag('config', 'G-<?php echo esc_js( $ga4_id ); ?>');
+	</script>
+<?php endif; ?>
 <meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
