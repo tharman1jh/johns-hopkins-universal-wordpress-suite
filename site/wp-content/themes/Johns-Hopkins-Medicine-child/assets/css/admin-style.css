@@ -1,0 +1,141 @@
+/* CSS Document */
+button[aria-label="Change accordion title tag"]{
+	display: none !important;
+	visibility: hidden!important;
+}
+div[aria-label="Embeds"] .block-editor-block-types-list__list-item:nth-child(1), .editor-block-list-item-embed{
+	display: none;
+	visibility: hidden;
+}
+.edit-post-post-template, .components-button.edit-post-post-template__toggle, .inline-edit-col-right label:nth-child(3), .si-toggle-container{
+	display: none !important;
+	visibility: hidden !important;
+}
+
+/*===== COLOR OPTION SETTINGS =====*/
+
+.color-option-group .acf-radio-list, .call-to-action-location .acf-radio-list, .banner-size-option .acf-radio-list{
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-start;
+	flex-wrap: wrap;
+}
+.color-option-group .acf-radio-list li:not(:first-child), .call-to-action-location .acf-radio-list li:not(:first-child){
+/*	border-right: solid 1px #999;*/
+}
+.color-option-group .acf-radio-list li, .call-to-action-location .acf-radio-list li, .banner-size-option .acf-radio-list li{
+	position: relative;
+	text-align: center;
+	margin: auto !important;
+}
+.color-option-group .acf-radio-list li label{
+	margin-left: -20%;
+}
+.color-option-group .acf-radio-list li::before{
+	content: "";
+	position: absolute;
+	right: 18%;
+	top: 0;
+	display: block;
+	width: 55px;
+	height: 25px;
+}
+.color-option-group .acf-radio-list li:nth-child(1)::before{
+	background: url("../img/admin/default_colors.svg") no-repeat;
+}
+.color-option-group .acf-radio-list li:nth-child(2)::before{
+	background: url("../img/admin/style1_colors.svg") no-repeat;
+}
+.color-option-group .acf-radio-list li:nth-child(3)::before{
+	background: url("../img/admin/style2_colors.svg") no-repeat;
+}
+.color-option-group .acf-radio-list li:nth-child(4)::before{
+	background: url("../img/admin/style3_colors.svg") no-repeat;
+}
+.color-option-group .acf-radio-list li::after{
+	content: "";
+	display: block;
+	width: 225px;
+	height: 200px;
+	margin-top: 20px;
+	margin-bottom: 20px;
+}
+.color-option-group .acf-radio-list li:nth-child(1)::after{
+	background: url("../img/admin/default_screen.svg") no-repeat;
+}
+.color-option-group .acf-radio-list li:nth-child(2)::after{
+	background: url("../img/admin/style1_screen.svg") no-repeat;
+}
+.color-option-group .acf-radio-list li:nth-child(3)::after{
+	background: url("../img/admin/style2_screen.svg") no-repeat;
+}
+.color-option-group .acf-radio-list li:nth-child(4)::after{
+	background: url("../img/admin/style3_screen.svg") no-repeat;
+}
+.call-to-action-location .acf-radio-list li::after{
+	content: "";
+	display: block;
+	width: 225px;
+	height: 100px;
+	margin-top: 20px;
+	margin-bottom: 20px;
+}
+.call-to-action-location .acf-radio-list li:nth-child(1)::after{
+	background: url("../img/admin/call-to-action_none.svg") no-repeat;
+}
+.call-to-action-location .acf-radio-list li:nth-child(2)::after{
+	background: url("../img/admin/call-to-action_header.svg") no-repeat;
+}
+.call-to-action-location .acf-radio-list li:nth-child(3)::after{
+	background: url("../img/admin/call-to-action_banner.svg") no-repeat;
+}
+
+.banner-size-option .acf-radio-list li::after{
+	content: "";
+	display: block;
+	width: 300px;
+	height: 150px;
+	margin-top: 20px;
+	margin-bottom: 20px;
+}
+.banner-size-option .acf-radio-list li:nth-child(1)::after{
+	background: url("../img/admin/banner_small.svg") no-repeat;
+}
+.banner-size-option .acf-radio-list li:nth-child(2)::after{
+	background: url("../img/admin/banner_medium.svg") no-repeat;
+}
+.banner-size-option .acf-radio-list li:nth-child(3)::after{
+	background: url("../img/admin/banner_large.svg") no-repeat;
+}
+.components-popover .components-menu-group:nth-child(2){
+	display: none !important;
+	visibility: hidden !important;
+}
+
+.acf-actions .acf-button,
+.acf-flexible-content .acf-actions a.acf-button,
+.acf-repeater .acf-actions a.acf-button {
+    display: inline-block;
+    padding: 6px 16px;
+    font-size: 13px;
+    line-height: 2.1;
+    text-decoration: none;
+    background: #2271b1;
+    color: #fff;
+    border: 1px solid #2271b1;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.acf-actions .acf-button:hover,
+.acf-flexible-content .acf-actions a.acf-button:hover,
+.acf-repeater .acf-actions a.acf-button:hover {
+    background: #135e96;
+    border-color: #135e96;
+    color: #fff;
+}
+
+.acf-flexible-content .acf-actions .acf-button .dashicons,
+.acf-repeater .acf-actions .acf-button .dashicons {
+    vertical-align: middle;
+}

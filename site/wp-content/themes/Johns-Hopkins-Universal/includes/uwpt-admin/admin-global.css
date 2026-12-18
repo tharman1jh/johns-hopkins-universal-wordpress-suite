@@ -1,0 +1,212 @@
+@import url(https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&family=Roboto+Slab:wght@400;500&display=swap);
+
+/* ============================================================
+   Hopkins UWPT - global admin design system (Adminator tokens)
+   ============================================================ */
+:root[data-theme=light]{--bg-body:#f0f4f8;--bg-card:#fff;--bg-sidebar:#fff;--bg-hover:#f8fafc;--bg-muted:#f1f5f9;--t-base:#1e293b;--t-muted:#64748b;--t-light:#94a3b8;--t-inverse:#fff;--border:#e4e8ef;--border-soft:#eef1f5;--primary:#2563eb;--primary-light:#3b82f6;--primary-dark:#1d4ed8;--primary-soft:#eff6ff;--primary-ring:rgba(37,99,235,.18);--success:#10b981;--success-soft:#ecfdf5;--warning:#f59e0b;--warning-soft:#fffbeb;--danger:#ef4444;--danger-soft:#fef2f2;--info:#0ea5e9;--info-soft:#f0f9ff;--purple:#8b5cf6;--purple-soft:#f5f3ff;--pink:#ec4899;--pink-soft:#fdf2f8;--teal:#14b8a6;--teal-soft:#f0fdfa;--orange:#f97316;--orange-soft:#fff7ed;--shadow-sm:0 1px 2px 0 rgba(15,23,42,.04);--shadow-card:0 1px 3px 0 rgba(15,23,42,.06),0 1px 2px -1px rgba(15,23,42,.04);--shadow-lg:0 10px 15px -3px rgba(15,23,42,.08),0 4px 6px -4px rgba(15,23,42,.05);--overlay:rgba(240,244,248,.72)}
+[data-theme=dark]{--bg-body:#0b1120;--bg-card:#141b2d;--bg-sidebar:#141b2d;--bg-hover:#1c2438;--bg-muted:#1a2237;--t-base:#f1f5f9;--t-muted:#94a3b8;--t-light:#64748b;--t-inverse:#0b1120;--border:#222c42;--border-soft:#1a2237;--primary:#60a5fa;--primary-light:#93c5fd;--primary-dark:#3b82f6;--primary-soft:#0f2847;--primary-ring:rgba(96,165,250,.24);--success:#34d399;--success-soft:#0f2a20;--warning:#fbbf24;--warning-soft:#2b1f08;--danger:#f87171;--danger-soft:#2b1414;--info:#38bdf8;--info-soft:#0d2232;--purple:#a78bfa;--purple-soft:#1e1a2c;--pink:#f472b6;--pink-soft:#2a1424;--teal:#2dd4bf;--teal-soft:#0e2826;--orange:#fb923c;--orange-soft:#2a1810;--shadow-sm:0 1px 2px 0 rgba(0,0,0,.4);--shadow-card:0 1px 3px 0 rgba(0,0,0,.3),0 1px 2px -1px rgba(0,0,0,.25);--shadow-lg:0 10px 15px -3px rgba(0,0,0,.5),0 4px 6px -4px rgba(0,0,0,.4);--overlay:rgba(11,17,32,.72)}
+
+/* Re-point WordPress's own theme color so buttons/menus/focus match. */
+[data-theme=light] body.adminator-theme{--wp-admin-theme-color:#2563eb;--wp-admin-theme-color--rgb:37,99,235;--wp-admin-theme-color-darker-10:#1d4ed8;--wp-admin-theme-color-darker-20:#1e40af;--wp-admin-border-width-focus:2px;--wp-block-editor-content-bg:#fff}
+[data-theme=dark] body.adminator-theme{--wp-admin-theme-color:#60a5fa;--wp-admin-theme-color--rgb:96,165,250;--wp-admin-theme-color-darker-10:#3b82f6;--wp-admin-theme-color-darker-20:#2563eb;--wp-admin-border-width-focus:2px;--wp-block-editor-content-bg:#fff}
+
+body.adminator-theme{background:var(--bg-body);color:var(--t-base);font-family:"Work Sans",sans-serif;font-size:14px;font-weight:400;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;transition:background-color .28s ease}
+body.adminator-theme a{color:var(--primary);text-decoration:none}
+body.adminator-theme a:hover{color:var(--primary-dark)}
+body.adminator-theme img.avatar{border-radius:50%}
+
+/* ============================================================
+   Top admin bar -> slim Adminator topbar
+   ============================================================ */
+body.adminator-theme #wpadminbar{background:var(--overlay);-webkit-backdrop-filter:saturate(140%) blur(10px);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--border);color:var(--t-muted);z-index:99}
+body.adminator-theme #wpadminbar .ab-item,body.adminator-theme #wpadminbar .ab-empty-item{color:var(--t-muted)}
+body.adminator-theme #wpadminbar .ab-icon,body.adminator-theme #wpadminbar .ab-icon:before{color:inherit}
+body.adminator-theme #wpadminbar .ab-top-menu>li:hover>.ab-item,body.adminator-theme #wpadminbar .ab-top-menu>li>.ab-item:focus,body.adminator-theme #wpadminbar .ab-top-menu>li.menupop:hover>.ab-item,body.adminator-theme #wpadminbar .ab-top-menu>li.menupop:hover>.ab-item .ab-icon,body.adminator-theme #wpadminbar .ab-item:hover,body.adminator-theme #wpadminbar .ab-item:focus{background:var(--bg-hover);color:var(--t-base)}
+body.adminator-theme #wpadminbar #wp-admin-bar-site-name>.ab-item,body.adminator-theme #wpadminbar #wp-admin-bar-site-name>.ab-item:hover{color:var(--t-base);font-weight:600}
+body.adminator-theme #wpadminbar .menupop .ab-sub-wrapper{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow-lg);margin-top:2px;overflow:hidden}
+body.adminator-theme #wpadminbar .ab-submenu .ab-item,body.adminator-theme #wpadminbar .ab-sub-secondary .ab-item{color:var(--t-muted)}
+body.adminator-theme #wpadminbar .ab-submenu li:hover .ab-item,body.adminator-theme #wpadminbar .ab-submenu li.current>.ab-item{background:var(--bg-hover);color:var(--primary)}
+body.adminator-theme #wpadminbar .ab-submenu .ab-item:focus{background:var(--bg-hover);color:var(--t-base)}
+body.adminator-theme #wpadminbar .ab-item .avatar{margin-right:6px}
+body.adminator-theme #wp-admin-bar-jhu-uwpt-theme-toggle .ab-item{display:grid;place-items:center;width:34px}
+body.adminator-theme #wp-admin-bar-jhu-uwpt-theme-toggle .ab-item svg{width:15px;height:15px}
+body:not(.adminator-theme) #wp-admin-bar-jhu-uwpt-theme-toggle{display:none}
+
+/* ============================================================
+   Left admin menu -> Adminator sidebar
+   ============================================================ */
+body.adminator-theme #adminmenuback,body.adminator-theme #adminmenuwrap{background:var(--bg-sidebar)}
+body.adminator-theme #adminmenuwrap{border-right:1px solid var(--border)}
+body.adminator-theme #adminmenu{margin:0;padding:16px 10px 20px}
+body.adminator-theme #adminmenu,body.adminator-theme #adminmenuwrap,body.adminator-theme #adminmenuback{width:232px}
+@media (min-width:961px){
+	body.adminator-theme #wpcontent,body.adminator-theme #wpfooter{margin-left:232px}
+}
+body.adminator-theme #adminmenu a{color:var(--t-muted)}
+body.adminator-theme #adminmenu .wp-submenu a{color:var(--t-muted)}
+body.adminator-theme #adminmenu a:hover,body.adminator-theme #adminmenu .opensub a,body.adminator-theme #adminmenu .wp-has-current-submenu a:hover{color:var(--t-base)}
+body.adminator-theme #adminmenu .wp-menu-image:before{color:inherit}
+body.adminator-theme #adminmenu li.wp-has-current-submenu>a.menu-top,body.adminator-theme #adminmenu a.menu-top.wp-has-current-submenu{background:var(--primary-soft);box-shadow:inset 3px 0 0 var(--primary);color:var(--primary);border-radius:8px}
+body.adminator-theme #adminmenu li.wp-has-current-submenu a{color:var(--t-muted)}
+body.adminator-theme #adminmenu li.wp-has-current-submenu>a.menu-top{color:var(--primary)}
+body.adminator-theme #adminmenu .wp-submenu{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow-lg);padding:6px}
+body.adminator-theme #adminmenu .wp-submenu li{margin:0}
+body.adminator-theme #adminmenu .wp-submenu a{padding:7px 10px;border-radius:7px;font-size:13px}
+body.adminator-theme #adminmenu .wp-submenu li.current a,body.adminator-theme #adminmenu .wp-submenu li.current a:hover{color:var(--primary);background:var(--primary-soft);font-weight:600}
+body.adminator-theme #adminmenu .wp-submenu .wp-submenu-head{color:var(--t-base);font-weight:600;padding:8px 10px}
+body.adminator-theme #adminmenu .menu-top{min-height:40px}
+body.adminator-theme #adminmenu li.wp-menu-separator{background:var(--border-soft);height:1px;margin:8px 6px;border:none}
+body.adminator-theme #collapse-button{color:var(--t-light)}
+body.adminator-theme #collapse-menu:hover #collapse-button,body.adminator-theme #collapse-button:hover{background:var(--bg-hover);color:var(--t-base);border-radius:8px}
+body.adminator-theme #collapse-button .collapse-button-icon:before{color:inherit}
+
+/* ============================================================
+   Content chrome
+   ============================================================ */
+body.adminator-theme #wpbody-content{background:var(--bg-body)}
+body.adminator-theme .wrap{margin:24px 28px 0}
+body.adminator-theme .wrap h1{color:var(--t-base);font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.3;padding:0}
+body.adminator-theme .wrap h2{color:var(--t-base);font-size:18px;font-weight:700}
+body.adminator-theme #wpfooter{color:var(--t-light);font-size:12px;padding:16px 24px}
+body.adminator-theme #wpfooter a{color:var(--primary)}
+body.adminator-theme #screen-meta{background:var(--bg-card);border:1px solid var(--border);border-radius:0 0 10px 10px;box-shadow:var(--shadow-sm);color:var(--t-base)}
+body.adminator-theme #screen-meta-links a{background:var(--bg-card);border:1px solid var(--border);border-top:none;border-radius:0 0 8px 8px;color:var(--t-muted);box-shadow:none}
+body.adminator-theme #screen-meta-links a:hover{color:var(--primary)}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+body.adminator-theme .wp-core-ui .button,body.adminator-theme .wp-core-ui .button-secondary,body.adminator-theme .page-title-action{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;box-shadow:none;color:var(--t-base);font-size:13px;font-weight:600;line-height:2.15;min-height:34px;padding:0 14px;transition:all .18s ease;white-space:nowrap}
+body.adminator-theme .wp-core-ui .button:hover,body.adminator-theme .wp-core-ui .button-secondary:hover,body.adminator-theme .page-title-action:hover{background:var(--bg-hover);border-color:var(--border);color:var(--t-base)}
+body.adminator-theme .wp-core-ui .button-primary,body.adminator-theme .wp-core-ui .button.button-primary{background:var(--primary);border:1px solid var(--primary);border-radius:8px;box-shadow:0 1px 2px var(--primary-ring);color:#fff;font-size:13px;font-weight:600;line-height:2.15;min-height:34px;padding:0 14px;text-decoration:none;transition:all .18s ease}
+body.adminator-theme .wp-core-ui .button-primary:hover,body.adminator-theme .wp-core-ui .button.button-primary:hover{background:var(--primary-dark);border-color:var(--primary-dark);color:#fff}
+body.adminator-theme .wp-core-ui .button-primary:focus,body.adminator-theme .wp-core-ui .button:focus,body.adminator-theme .wp-core-ui .button-secondary:focus{box-shadow:0 0 0 3px var(--primary-soft);outline:none}
+body.adminator-theme .wp-core-ui .button:active,body.adminator-theme .wp-core-ui .button-primary:active{box-shadow:none;transform:translateY(1px)}
+body.adminator-theme .wp-core-ui .button[disabled],body.adminator-theme .wp-core-ui .button-primary[disabled]{opacity:.55}
+body.adminator-theme .wp-core-ui .button-link{color:var(--primary)}
+body.adminator-theme .wp-core-ui .button-link:hover{color:var(--primary-dark)}
+
+/* ============================================================
+   Forms
+   ============================================================ */
+body.adminator-theme .wp-core-ui select,body.adminator-theme .wp-core-ui input[type=text],body.adminator-theme .wp-core-ui input[type=search],body.adminator-theme .wp-core-ui input[type=password],body.adminator-theme .wp-core-ui input[type=email],body.adminator-theme .wp-core-ui input[type=number],body.adminator-theme .wp-core-ui input[type=url],body.adminator-theme .wp-core-ui textarea,body.adminator-theme input[type=text],body.adminator-theme input[type=search],body.adminator-theme input[type=password],body.adminator-theme select,body.adminator-theme textarea,body.adminator-theme .regular-text,body.adminator-theme .search-box input,body.adminator-theme #post-search-input,body.adminator-theme .form-table input[type=text],body.adminator-theme .form-table input[type=email],body.adminator-theme .form-table input[type=password],body.adminator-theme .form-table textarea{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;box-shadow:none;color:var(--t-base);font-size:13px}
+body.adminator-theme .wp-core-ui select:focus,body.adminator-theme .wp-core-ui input[type=text]:focus,body.adminator-theme .wp-core-ui input[type=search]:focus,body.adminator-theme .wp-core-ui input[type=password]:focus,body.adminator-theme .wp-core-ui textarea:focus,body.adminator-theme input[type=text]:focus,body.adminator-theme input[type=search]:focus,body.adminator-theme select:focus,body.adminator-theme textarea:focus,body.adminator-theme .form-table input:focus,body.adminator-theme .form-table textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft);outline:none}
+body.adminator-theme .form-table th,body.adminator-theme .form-table td{color:var(--t-base)}
+body.adminator-theme .form-table th{font-weight:600}
+
+/* ============================================================
+   List tables -> Adminator data-table
+   ============================================================ */
+body.adminator-theme table.wp-list-table,body.adminator-theme .widefat{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-card);border-collapse:separate;border-spacing:0;color:var(--t-base);overflow:hidden}
+body.adminator-theme table.wp-list-table thead th,body.adminator-theme table.wp-list-table thead td,body.adminator-theme .widefat thead th,body.adminator-theme .widefat thead td{background:var(--bg-card);border-bottom:1px solid var(--border);color:var(--t-light);font-family:"Roboto Slab",serif;font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+body.adminator-theme table.wp-list-table thead th a,body.adminator-theme .widefat thead th a{color:var(--t-light)}
+body.adminator-theme table.wp-list-table thead th a:hover,body.adminator-theme .widefat thead th a:hover{color:var(--primary)}
+body.adminator-theme table.wp-list-table tbody td,body.adminator-theme .widefat tbody td{border-bottom:1px solid var(--border-soft);color:var(--t-base)}
+body.adminator-theme table.wp-list-table tbody tr:hover td,body.adminator-theme .widefat tbody tr:hover td{background:var(--bg-hover)}
+body.adminator-theme .striped>tbody>:nth-child(odd),body.adminator-theme ul.striped>:nth-child(odd),body.adminator-theme .alternate{background:transparent}
+body.adminator-theme table.wp-list-table .row-title,body.adminator-theme table.wp-list-table .column-title strong{color:var(--t-base);font-weight:600}
+body.adminator-theme table.wp-list-table .row-title:hover{color:var(--primary)}
+body.adminator-theme table.wp-list-table .row-actions,body.adminator-theme .row-actions{color:var(--t-light);font-size:12px}
+body.adminator-theme table.wp-list-table .row-actions a,body.adminator-theme .row-actions a{color:var(--t-muted)}
+body.adminator-theme table.wp-list-table .row-actions a:hover,body.adminator-theme .row-actions a:hover{color:var(--primary)}
+body.adminator-theme .post-state,body.adminator-theme .post-format,body.adminator-theme .column-status{color:var(--t-muted)}
+body.adminator-theme .subsubsub{color:var(--t-muted);font-size:12px}
+body.adminator-theme .subsubsub a{color:var(--t-muted)}
+body.adminator-theme .subsubsub a.current{color:var(--primary);font-weight:600}
+
+/* ============================================================
+   Tablenav + pagination -> Adminator pager
+   ============================================================ */
+body.adminator-theme .tablenav{color:var(--t-muted);font-size:12px}
+body.adminator-theme .tablenav .tablenav-pages .button,body.adminator-theme .tablenav .tablenav-pages .button:hover,body.adminator-theme .pagination-links .button,body.adminator-theme .pagination-links .button:hover,body.adminator-theme .tablenav-pages-navspan{background:var(--bg-card);border:1px solid var(--border);border-radius:7px;box-shadow:none;color:var(--t-muted);min-height:30px;line-height:2;font-size:12px;font-weight:600}
+body.adminator-theme .pagination-links .button.current,body.adminator-theme .tablenav .tablenav-pages .button.current{background:var(--primary);border-color:var(--primary);color:#fff}
+body.adminator-theme .tablenav .displaying-num,body.adminator-theme .tablenav .tablenav-pages .displaying-num{color:var(--t-muted)}
+body.adminator-theme .tablenav-pages .current-page{width:auto}
+
+/* ============================================================
+   Metaboxes / dashboard widgets -> Adminator cards
+   ============================================================ */
+body.adminator-theme .postbox,body.adminator-theme #dashboard-widgets .postbox,body.adminator-theme .meta-box-sortables .postbox{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-card)}
+body.adminator-theme .postbox .hndle,body.adminator-theme .postbox h2.hndle,body.adminator-theme .postbox h3.hndle,body.adminator-theme #dashboard-widgets .postbox h2.hndle{background:var(--bg-card);border-bottom:1px solid var(--border-soft);color:var(--t-base);font-size:13px;font-weight:600;padding:12px 14px}
+body.adminator-theme .postbox .inside,body.adminator-theme #dashboard-widgets .postbox .inside{margin:0;padding:12px 14px;color:var(--t-muted)}
+body.adminator-theme .postbox .inside a{color:var(--primary)}
+body.adminator-theme .postbox .handlediv,body.adminator-theme .postbox .handle-order-higher,body.adminator-theme .postbox .handle-order-lower{color:var(--t-muted)}
+body.adminator-theme .postbox .handlediv:hover,body.adminator-theme .postbox .handlediv .toggle-indicator:hover{color:var(--primary)}
+body.adminator-theme #dashboard-widgets h4,body.adminator-theme .postbox .inside h2,body.adminator-theme .postbox .inside h3,body.adminator-theme .postbox .inside h4{color:var(--t-base)}
+body.adminator-theme .postbox .inside ul{list-style:disc;padding-left:18px}
+body.adminator-theme #dashboard_primary .rss-widget,body.adminator-theme .rss-widget{color:var(--t-muted)}
+
+/* ============================================================
+   Notices
+   ============================================================ */
+body.adminator-theme .notice,body.adminator-theme .updated,body.adminator-theme .error,body.adminator-theme .update-nag,body.adminator-theme .notice-info{background:var(--bg-card);border:1px solid var(--border);border-left:4px solid var(--info);border-radius:10px;box-shadow:var(--shadow-sm);color:var(--t-base)}
+body.adminator-theme .notice-success,body.adminator-theme div.updated{border-left-color:var(--success)}
+body.adminator-theme .notice-error,body.adminator-theme div.error{border-left-color:var(--danger)}
+body.adminator-theme .notice-warning{border-left-color:var(--warning)}
+body.adminator-theme .notice .notice-dismiss:hover:before{color:var(--t-base)}
+body.adminator-theme .notice-dismiss:before{color:var(--t-light)}
+
+/* ============================================================
+   Plugins / users / misc lists
+   ============================================================ */
+body.adminator-theme .plugin-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-card)}
+body.adminator-theme .plugin-card .desc,body.adminator-theme .plugin-card .name{color:var(--t-base)}
+body.adminator-theme .plugin-card .desc p{color:var(--t-muted)}
+body.adminator-theme .plugin-card-top,body.adminator-theme .plugin-card-bottom{background:var(--bg-card)}
+body.adminator-theme .plugin-action-buttons li a{color:var(--primary)}
+body.adminator-theme .comment-item{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;color:var(--t-base)}
+
+/* ============================================================
+   Gutenberg / block editor chrome
+   ============================================================ */
+body.adminator-theme .interface-interface-skeleton,body.adminator-theme .block-editor-editor-skeleton,body.adminator-theme .edit-post-layout{background:var(--bg-body)}
+body.adminator-theme .edit-post-header,body.adminator-theme .editor-header,body.adminator-theme .editor-header__toolbar,body.adminator-theme .edit-post-header-toolbar{background:var(--overlay);-webkit-backdrop-filter:saturate(140%) blur(10px);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--border);color:var(--t-base)}
+body.adminator-theme .editor-header__toolbar,body.adminator-theme .edit-post-header-toolbar{border-bottom:none}
+body.adminator-theme .edit-post-header button,body.adminator-theme .editor-header button,body.adminator-theme .interface-pinned-items button,body.adminator-theme .edit-post-header__toolbar .components-button{color:var(--t-muted)}
+body.adminator-theme .edit-post-header button:hover,body.adminator-theme .editor-header button:hover,body.adminator-theme .interface-pinned-items button:hover{color:var(--t-base)}
+body.adminator-theme .interface-complementary-area,body.adminator-theme .edit-post-sidebar,body.adminator-theme .editor-sidebar{background:var(--bg-card);border-left:1px solid var(--border);color:var(--t-base)}
+body.adminator-theme .interface-complementary-area h2,body.adminator-theme .interface-complementary-area h3,body.adminator-theme .edit-post-sidebar h2,body.adminator-theme .edit-post-sidebar h3{color:var(--t-base)}
+body.adminator-theme .editor-post-title__input,body.adminator-theme .editor-post-title__input:focus{color:var(--t-base)}
+body.adminator-theme .edit-post-layout__metaboxes .postbox,body.adminator-theme .edit-post-meta-boxes-area .postbox{border-radius:14px}
+body.adminator-theme .block-editor-button-block-appender,body.adminator-theme .block-editor-block-list__layout .block-editor-block-list__empty-block-inserter{color:var(--t-muted)}
+body.adminator-theme .components-button{box-shadow:none}
+body.adminator-theme .components-button:focus:not(:disabled){box-shadow:0 0 0 var(--wp-admin-border-width-focus) var(--wp-admin-theme-color)}
+body.adminator-theme .components-panel__header,body.adminator-theme .components-panel__body{border-color:var(--border-soft);color:var(--t-base)}
+body.adminator-theme .components-popover__content{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-lg);color:var(--t-base)}
+body.adminator-theme .components-text-control__input,body.adminator-theme .components-input-control__container>div{background:var(--bg-card);color:var(--t-base)}
+
+/* ============================================================
+   Media modal
+   ============================================================ */
+body.adminator-theme .media-modal{background:rgba(15,23,42,.62)}
+body.adminator-theme .media-modal-content{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lg);color:var(--t-base)}
+body.adminator-theme .media-frame-title,body.adminator-theme .media-frame-header,body.adminator-theme .media-frame-router,body.adminator-theme .media-frame-toolbar,body.adminator-theme .media-frame-menu{background:var(--bg-card);color:var(--t-base)}
+body.adminator-theme .media-frame-title h1,body.adminator-theme .media-frame-header .media-frame-title{color:var(--t-base)}
+body.adminator-theme .media-menu-item,body.adminator-theme .media-frame-menu .separator{border-color:var(--border-soft)}
+body.adminator-theme .media-menu-item{color:var(--t-muted)}
+body.adminator-theme .media-menu-item:hover,body.adminator-theme .media-menu-item.active{background:var(--primary-soft);color:var(--primary)}
+body.adminator-theme .attachment.details{box-shadow:0 0 0 1px var(--primary) inset,0 0 0 3px var(--primary-soft) inset}
+
+/* ============================================================
+   Responsive (folded menu keeps WP's own 36px behavior)
+   ============================================================ */
+@media (max-width:960px){
+	body.adminator-theme #adminmenu,body.adminator-theme #adminmenuwrap,body.adminator-theme #adminmenuback{width:36px}
+	body.adminator-theme #adminmenu{padding:14px 4px}
+}
+
+/* ============================================================
+   Login page
+   ============================================================ */
+body.login.adminator-theme{background:var(--bg-body);color:var(--t-base);font-family:"Work Sans",sans-serif}
+body.login.adminator-theme .login form{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lg);color:var(--t-base);padding:26px 28px}
+body.login.adminator-theme #login h1 a{background:none;color:var(--t-base);font-size:22px;font-weight:700;letter-spacing:-.02em;text-indent:0;width:auto;height:auto;line-height:1.3}
+body.login.adminator-theme #login h1 a::after{content:"Hopkins UWPT"}
+body.login.adminator-theme .login label{color:var(--t-muted);font-size:13px}
+body.login.adminator-theme .login #backtoblog a,body.login.adminator-theme .login #nav a{color:var(--primary)}
+body.login.adminator-theme .login #backtoblog a:hover,body.login.adminator-theme .login #nav a:hover{color:var(--primary-dark)}
+body.login.adminator-theme .login #login_error,body.login.adminator-theme .login .message{border:1px solid var(--border);border-left:4px solid var(--danger);border-radius:10px;background:var(--bg-card);color:var(--t-base);box-shadow:var(--shadow-sm)}
+body.login.adminator-theme .login .message{border-left-color:var(--info)}
+body.login.adminator-theme .jhu-login-toggle{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;color:var(--t-muted);cursor:pointer;display:grid;height:36px;place-items:center;position:fixed;right:20px;top:16px;width:36px;z-index:9}
+body.login.adminator-theme .jhu-login-toggle:hover{background:var(--bg-hover);color:var(--t-base)}
+body.login.adminator-theme .jhu-login-toggle svg{height:16px;width:16px}
