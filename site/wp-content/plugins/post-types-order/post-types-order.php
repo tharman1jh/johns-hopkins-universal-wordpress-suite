@@ -38,6 +38,10 @@ Domain Path: /languages/
         {
 	        global $CPTO;
 
+            if ( ! is_object( $CPTO ) || ! isset( $CPTO->functions ) ) {
+                return;
+            }
+
             $options          =     $CPTO->functions->get_options();
 
             if (is_admin())

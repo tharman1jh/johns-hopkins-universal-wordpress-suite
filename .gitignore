@@ -7,3 +7,6 @@
 /site/wp-content/database/.ht.sqlite-shm
 /site/wp-content/database/.ht.sqlite-wal
 .opencode
+/site/wp-content/jhu-uwpt-errors.log
+/site/wp-content/debug.log
+
