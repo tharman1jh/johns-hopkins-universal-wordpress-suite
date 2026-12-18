@@ -17,8 +17,8 @@
 		// Set environment type to local if not already defined
 		if ( ! defined( 'WP_ENVIRONMENT_TYPE' ) ) define( 'WP_ENVIRONMENT_TYPE', 'local' );
 
-		$studio_mu_plugins_dir = 'C:\\Users\\tharman1\\.studio\\mu-plugins\\8db2c6ac0f592d75';
-		if ( ! defined( 'STUDIO_SITE_ID' ) ) define( 'STUDIO_SITE_ID', 'e7b41115-1403-4a51-b933-99be74505124' );
+		$studio_mu_plugins_dir = 'C:\\Users\\tjhar\\.studio\\mu-plugins\\e5485c8031d7baae';
+		if ( ! defined( 'STUDIO_SITE_ID' ) ) define( 'STUDIO_SITE_ID', '530d1536-78e8-45f2-86e8-88ba63535d2e' );
 
 		if ( is_dir( $studio_mu_plugins_dir ) ) {
 			$files = glob( $studio_mu_plugins_dir . '/*.php' );

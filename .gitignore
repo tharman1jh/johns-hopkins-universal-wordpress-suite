@@ -1,2 +1,9 @@
-site/wp-content/database/.ht.sqlite
+# Only track wp-content
+/site/*
+!/site/wp-content/
+
+# local/runtime
+/site/wp-content/database/.ht.sqlite
+/site/wp-content/database/.ht.sqlite-shm
+/site/wp-content/database/.ht.sqlite-wal
 .opencode
