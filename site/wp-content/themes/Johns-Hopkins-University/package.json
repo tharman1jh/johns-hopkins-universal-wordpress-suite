@@ -1,0 +1,39 @@
+{
+  "name": "Johns-Hopkins-University",
+  "version": "1.3.0",
+  "description": "This is a Johns Hopkins University WP template package",
+  "keywords": [
+    "jhu-wp-template",
+    "js"
+  ],
+  "author": "Tyler Harman",
+  "license": "GPL-3.0",
+  "devDependencies": {
+    "@wordpress/browserslist-config": "^2.5.0",
+    "@wordpress/scripts": "26.12.0",
+    "gulp": "^4.0.2"
+  },
+  "scripts": {
+    "build:style": "node-sass style.scss style.css --output-style expanded && postcss -r style.css",
+    "build:style-editor": "node-sass style-editor.scss style-editor.css --output-style expanded && postcss -r style-editor.css",
+    "build:style-editor-customizer": "node-sass style-editor-customizer.scss style-editor-customizer.css --output-style expanded && postcss -r style-editor-customizer.css",
+    "build:rtl": "rtlcss style.css style-rtl.css",
+    "build:print": "node-sass print.scss print.css --output-style expanded && postcss -r print.css",
+    "build": "wp-scripts build",
+    "build:scripts": "wp-scripts build",
+    "watch": "chokidar \"**/*.scss\" -c \"npm run build\" --initial",
+    "start-build": "wp-scripts start"
+  },
+  "browserify": {
+    "transform": [
+      [
+        "babelify",
+        {
+          "presets": [
+            "@babel/preset-env"
+          ]
+        }
+      ]
+    ]
+  }
+}

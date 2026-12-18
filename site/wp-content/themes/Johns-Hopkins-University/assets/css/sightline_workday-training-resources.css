@@ -1,0 +1,231 @@
+@font-face {
+    font-family: "Roboto Slab", serif;
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Work Sans", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "freight-text-pro", serif;
+    font-weight: 500;
+    font-style: italic;
+}
+
+.main {
+    display: block;
+    unicode-bidi: isolate;
+}
+
+section {
+    display: block;
+    unicode-bidi: isolate;
+}
+#WorkdayResources section{
+	padding: 2em 0 0 !important;
+}
+
+.container {
+    --bs-gutter-x: 1.5rem;
+    --bs-gutter-y: 0;
+    width: 100%;
+    padding-right: calc(var(--bs-gutter-x) * .5);
+    padding-left: calc(var(--bs-gutter-x) * .5);
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.row {
+    --bs-gutter-x: 1.5rem;
+    --bs-gutter-y: 0;
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: calc(-1 * var(--bs-gutter-y));
+    margin-right: calc(-.5 * var(--bs-gutter-x));
+    margin-left: calc(-.5 * var(--bs-gutter-x));
+}
+
+.col {
+    flex: 1 0 0%;
+}
+
+body {
+    font-family: 'Proxima Nova', Arial, sans-serif;
+    /* Adjust as needed */
+    background-color: #f4f4f4;
+    /* Background color for better contrast */
+    padding: 20px;
+}
+
+.workday-learning-wrapper {
+    width: 986.92px;
+    height: 464.92px;
+    position: relative;
+    background: white;
+    display: inline-flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 28px 24px;
+    
+}
+
+.workday-learning-title {
+    align-self: stretch;
+    color: #002D72;
+    font-size: 36px;
+    font-family: "Roboto Slab", serif;
+    font-weight: 700;
+    line-height: 29px;
+}
+
+.underline {
+    width: 74px;
+    height: 0;
+    outline: 6px #93397F solid;
+    outline-offset: -3px;
+}
+
+.learning-content {
+    width: 489px;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 31px;
+    
+}
+
+.learning-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.item-title {
+    color: #012D72;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.item-description {
+    width: 489px;
+    color: #3A3B3B;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.workday-image {
+    width: 464.92px;
+    height: 464.92px;
+    position: absolute;
+}
+
+.data-governance-wrapper {
+    width: 443px;
+    height: 160px;
+    padding: 28px 24px;
+    background: white;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.16);
+    display: inline-flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 45px;
+}
+.data-governance-content-wrapper {
+    width: 986.92px;
+    height: 200px;
+    position: relative;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 60px 24px;
+    background: url(assests/banner_image.png);
+}
+
+.data-governance-image {
+    width: 182px;
+    height: 182px;
+}
+
+.data-governance-content {
+    width: 326px;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 17px;
+}
+
+.data-governance-title {
+    align-self: stretch;
+    color: #002D72;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 29px;
+}
+
+.data-governance-description {
+    align-self: stretch;
+    color: black;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.responsive-image {
+    width: 1440px;
+    /* Set width */
+    height: 557px;
+    /* Set height */
+    display: block;
+    /* Optional: allows for centering */
+    margin: 0 auto;
+    /* Optional: centers the image in the container */
+}
+
+.learn-more-button {
+    width: 152px;
+    /* Set width */
+    height: 45px;
+    /* Set height */
+    padding: 10px;
+    /* Add padding */
+    background: #93397F;
+    /* Background color */
+    justify-content: center;
+    /* Center content */
+    align-items: center;
+    /* Align items vertically */
+    gap: 10px;
+    /* Space between items */
+    display: inline-flex;
+    /* Use flexbox for layout */
+}
+
+.learn-more-text {
+    color: white;
+    /* Text color */
+    font-size: 16px;
+    /* Font size */
+    font-family: 'Proxima Nova', sans-serif;
+    /* Font-family */
+    font-weight: 700;
+    /* Font weight */
+    line-height: 25px;
+    /* Line height */
+    letter-spacing: 0.96px;
+    /* Letter spacing */
+    word-wrap: break-word;
+    /* Break long words */
+}
+
+.learn-more-button {
+    width: 130px; /* Set width */
+    height: 30px; /* Set height */
+    padding: 10px; /* Add padding */
+    background: #93397F; /* Background color */
+    justify-content: center; /* Center content */
+    align-items: center; /* Align items vertically */
+}

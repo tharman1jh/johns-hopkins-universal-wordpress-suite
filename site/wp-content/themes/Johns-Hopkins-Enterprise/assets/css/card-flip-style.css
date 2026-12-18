@@ -1,0 +1,390 @@
+@import url("https://use.typekit.net/btq2ouq.css");
+@keyframes flip-to-front {
+  0% { transform: translateZ(0em) rotateY(-180deg); }
+  50% { transform: translateZ(var(--flip-height)) rotateY(-270deg); }
+  100% { transform: translateZ(0em) rotateY(-360deg); }
+}
+
+/* I'm using a second animation for two reasons: 
+ *  1. It allows the card to always flip in one direction.
+ *  2. The renderer only plays an animation if it changes.
+ */
+@keyframes flip-to-back {
+  0% { transform: translateZ(0em) rotateY(0deg); }
+  50% { transform: translateZ(var(--flip-height)) rotateY(-90deg); }
+  100% { transform: translateZ(0em) rotateY(-180deg); }
+}
+
+.card {
+  --flip-height: 17.5em;
+  
+  animation-duration: 0.75s;
+  animation-fill-mode: both;
+  animation-timing-function: linear;
+  /* NOTE: We're NOT setting the animation with CSS */
+  /* By using Javascript, it's easier to prevent the animation from playing as soon as the page loads. */
+}
+/* ******************************************
+ * END LEVEL 1 CODE
+ * ******************************************/
+.breakout {
+       width: 80vw !important;
+	max-width: 1160px !important;
+    position: relative;
+/*
+    left: 94%;
+    right: 50%;
+    margin-left: -50vw !important;
+    margin-right: -50vw !important;
+*/
+}
+.row{
+	margin-top: 2em !important;
+	margin-bottom: 2em !important;
+	max-width: none !important;
+}
+.blue{
+	font-size: 18px;
+	color: #002867;
+	font-family: "Work Sans", sans-serif;
+font-weight: 400;
+}
+.card hr {
+    margin: 1.25rem 1rem 1.25rem 0 !important;
+    color: inherit;
+    border: 0;
+    border-top: 5px solid #0072CE !important;
+	opacity: 1;
+}
+/**
+ * BASE CARD CSS
+ */
+.card {
+  width: 100%;
+	    max-width: 350px;
+  height: 100%;
+  aspect-ratio: 5 / 7;
+  border-radius: 0;
+	border: solid 1px transparent;
+  position: relative;
+  transform-style: preserve-3d;
+font-family: "Work Sans", sans-serif;
+font-weight: 400;
+font-style: normal;
+	font-size: 16px;
+	color: #000;
+	margin-bottom: 3em !important;
+}
+
+.card .card-text {
+  line-height: 30px !important;
+}
+.card section {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  line-height: 24px;
+	transition: all .175s ease-in-out;
+}
+.card section:hover{
+	transition: all .175s ease-in-out;
+	background: #f0f5f9 !important;
+}
+
+.card .face { backface-visibility: hidden; }
+
+.card .back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+.perspective-container {
+  perspective: 100em;
+  perspective-origin: center;
+}
+
+.card p { margin: 0; font-size: 16px;}
+.card p.blue { margin: 0; font-size: 18px !important;}
+.card ul li{
+	margin-top: 7px !important;
+	margin-bottom: 7px !important;
+}
+.card.dk-blue section {
+ border: 1px solid transparent;
+    padding: 4.5em 2em 3em 2em;
+    background-color: #f6f6f5;
+    align-items: center;
+    box-shadow: -15px 15px 0 0 #002d72;
+}
+.hovered{
+	background-color: #f0f5f9 !important;
+}
+.card.dk-blue section:hover{
+	background-color: #f0f5f9;
+}
+.card.yellow section{
+	border: 1px solid transparent;
+    padding: 4.5em 2em 3em 2em;
+    background-color: #f6f6f5;
+    align-items: center;
+    box-shadow: -15px 15px 0 0 #F1C400;
+}
+.card.yellow section:hover{
+	background-color: #f9f8f0 !important;
+}
+.card.lt-blue section{
+	border: 1px solid transparent;
+    padding: 4.5em 2em 3em 2em;
+    background-color: #f6f6f5;
+    align-items: center;
+    box-shadow: -15px 15px 0 0 #0072CE;
+}
+.card.lt-blue section:hover{
+	background-color: #f0f7f9 !important;
+}
+
+.front figure {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding-block: 1em;
+}
+
+.front .card-text {
+  font-size: 24px;
+	text-decoration: none;
+	border: none;
+	font-weight: 700 !important;
+	color: #002d72;
+}
+.front a:hover{
+	background: none;
+}
+.front img {
+  flex: 6;
+  display: block;
+  width: 80%;
+/*  margin: 0 auto;*/
+  object-fit: contain;
+}
+
+.back { padding: 1em 0.5em; }
+
+.back header {
+  display: flex;
+  align-items: center;
+}
+
+.back header > :first-child {
+  flex: 1;
+}
+
+.type-tag {
+  color: white;
+  font-size: 85%;
+  font-weight: bold;
+  text-align: center;
+  
+  padding: 0.25em 1em;
+  border-radius: 0;
+}
+
+.type-tag.electric { background-color: var(--electric); }
+
+.back dl {
+  display: grid;
+  grid-template-columns: 5.5ch 4ch 1fr;
+}
+
+.back dt { font-weight: bold; }
+.back dt + dd { text-align: end; }
+.back dd { margin: 0; }
+.back dd + dd { padding-inline: 0.5em; }
+.back [role="meter"] {
+  height: 90%;
+  width: calc(100% * (var(--value) / 255));
+  border: 0.0625em solid;
+}
+
+.back footer {
+  font-size: 0.875em;
+  
+}
+
+[role="meter"].hp {
+  background-color: oklch(63% 0.258 29);
+  border-color: oklch(46% 0.187 29);
+}
+[role="meter"].atk {
+  background-color: oklch(71% 0.163 52);
+  border-color: oklch(46% 0.187 29);
+}
+[role="meter"].def {
+  background-color: oklch(87% 0.167 94);
+  border-color: oklch(63% 0.119 94);
+}
+[role="meter"].spatk {
+  background-color: oklch(67% 0.15 265);
+  border-color: oklch(49% 0.105 266);
+}
+[role="meter"].spdef {
+  background-color: oklch(76% 0.174 137);
+  border-color: oklch(55% 0.123 137);
+}
+[role="meter"].spd {
+  background-color: oklch(69% 0.198 6);
+  border-color: oklch(50% 0.14 5);
+}
+
+.flip-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+	max-width: 338px;
+}
+.card .col-4{
+	margin-bottom: 2em;
+}
+.card { margin-block-end: 1em; cursor: pointer}
+
+button {
+	pointer-events: none;
+	background-image: url("https://sightline.testsites.jh.edu/wp-content/themes/Johns-Hopkins-Enterprise/assets/img/card-flip/flip-icon.svg");
+	background-repeat: no-repeat;
+	background-size: contain;
+	position: absolute;
+	bottom: 20px;
+	right: 20px;
+  font-size: 1.25em;
+  border: none;
+  color: transparent;
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  cursor: pointer;
+	height: 25px;
+	width: 25px;
+	transition: all .175s ease-in-out;
+}
+.card:hover button,
+.card:hover button:focus {
+	
+  color: transparent;
+  background-color: transparent;
+	background-image: url("https://sightline.testsites.jh.edu/wp-content/themes/Johns-Hopkins-Enterprise/assets/img/card-flip/flip-icon_hover.svg");
+	background-repeat: no-repeat;
+	background-size: contain;
+	height: 25px;
+	width: 25px;
+	transition: all .175s ease-in-out;
+}
+
+button:active { box-shadow: none; }
+.card-icon img{
+	max-height: 75px;
+	max-width: 75px;
+}
+.card-text{
+	margin: 1.5em 0;
+}
+.begin-quote{
+	font-size: 65px;
+	line-height: 0px;
+	display: flex;
+	position: absolute;
+	top: 70px;
+	color: #0074d5;
+}
+.card-tag{
+	position: absolute;
+	top: 20px;
+	right: 20px;
+	background: #002272;
+	padding: 5px 10px;
+	color: #fff;
+}
+.card-learn-more .learn-more{
+	font-size: 18px;
+	font-family: "Work Sans", sans-serif;
+	font-weight: 400;
+	border-bottom: solid 3px #68ACE5;
+    color: #000;
+	display: inline-flex;
+	flex-direction: row;
+	align-items: center;
+	text-decoration: none !important;
+}
+.card-learn-more .learn-more::after{
+	content: '';
+	width: 18px;
+    height: 20px;
+	display: inline-flex;
+	margin-left: 5px;
+	background: url("../img/card-flip/mdi_arrow-right.svg") no-repeat;
+	transition: all 0.175s ease-in-out;
+}
+.card-learn-more .learn-more:hover{
+	background-color: #68ACE5;
+	border-bottom: solid 3px #68ACE5;
+}
+.card-learn-more .learn-more:hover::after{
+	margin-left: 12px;
+	transition: all 0.175s ease-in-out;
+}
+@media only screen and (max-width: 1280px) {
+	.breakout {
+    	width: 73vw !important;
+	}
+	.row{
+		display: flex;
+		margin-left: auto !important;
+        margin-right: auto !important;
+        left: auto !important;
+        right: auto !important; 
+	}
+	.col-4{
+		width: 45%;
+		margin-bottom: 2em
+	}
+	
+	
+}
+@media only screen and (max-width: 1024px) {
+	.breakout {
+    	width: 93vw !important;
+	}
+	.row{
+		display: flex;
+		margin-left: auto !important;
+        margin-right: auto !important;
+        left: auto !important;
+        right: auto !important; 
+	}
+	.col-4{
+		width: 50%;
+		margin-bottom: 2em
+	}
+}
+@media only screen and (max-width: 856px) {
+	.breakout {
+    	width: 93vw !important;
+	}
+	.row{
+		display: flex;
+		flex-direction: column !important;
+		margin-left: auto !important;
+        margin-right: auto !important;
+        left: auto !important;
+        right: auto !important; 
+	}
+	.col-4{
+		width: 100%;
+		margin-bottom: 2em
+	}
+}

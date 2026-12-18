@@ -1,0 +1,725 @@
+<?php
+/**
+ * The template for displaying all pages
+ *
+ * This is the template that displays all pages by default.
+ * Please note that this is the WordPress construct of pages
+ * and that other 'pages' on your WordPress site will use a
+ * different template.
+ *
+ * @package Johns Hopkins University
+ */
+get_header();
+$postTilesSettingsPage = get_page_by_path('post-tiles-settings', '', 'page');
+$homePage = get_page_by_title('Home', '', 'page');
+$displaySettingsPage = get_page_by_path('display-settings', '', 'page');
+?>
+<div class="jumbotron large"
+	role="banner" aria-label="Site Banner">
+	<div class="container-fluid">
+		<!--?php if( get_field('homepage_banner_image') == 1 ): ?-->
+		<?php if (get_field('banner_image', $displaySettingsPage)): ?>
+			<img src="<?php the_field('banner_image', $displaySettingsPage); ?>" alt="<?php the_title(); ?> Site Banner" />
+		<?php else: ?>
+
+		<?php endif; ?>
+		<div class="jumbotron-overlay">
+			<div class="inner-wrap">
+				<h1 role="heading" aria-label="Site Title">
+					<?php if (get_field('banner_text', $displaySettingsPage)): ?>
+						<?php the_field('banner_text', $displaySettingsPage);
+					else: ?>
+						Explore. Create. Discover.
+					<?php endif; ?>
+				</h1>
+				<?php if (get_field('call_to_action_location', $displaySettingsPage) == 'banner' && get_field('homepage_banner_size', $displaySettingsPage) == 'large'): ?>
+					<div class="cta-wrap">
+						<?php if (get_field('call_to_action_pre-text', $displaySettingsPage)): ?>
+							<p class="cta-text"><?php echo get_field('call_to_action_pre-text', $displaySettingsPage) ?></p>
+						<?php else: ?>
+						<?php endif ?>
+						<a class="btn btn-primary cta-button" <?php if (get_field('external_button_url', $displaySettingsPage) == 1): ?>target="_blank" <?php else: ?><?php endif ?>
+							href="<?php echo get_field('call_to_action_button_url', $displaySettingsPage) ?>"><?php echo get_field('call_to_action_button_text', $displaySettingsPage) ?></a>
+					</div>
+				<?php else: ?>
+				<?php endif ?>
+			</div>
+		</div>
+		<!--?php else :?-->
+
+		<!--?php endif; ?-->
+	</div>
+</div>
+<main role="main" id="main" tabindex="-1">
+	<?php if (get_field('show_post_tiles_1_on_homepage', $postTilesSettingsPage) == 1): ?>
+		<?php if (get_field('post_tiles_1_before_after_homepage_featured_blocks', $postTilesSettingsPage) == 1): ?>
+			<section class="initiatives check-1">
+				<div class="inner-wrap">
+					<?php
+					$postTilesSettingsPage = get_page_by_path('post-tiles-settings', '', 'page');
+					if (get_field('post_tiles_1_title', $postTilesSettingsPage)): ?>
+						<h3><a href="<?php the_field('post_tiles_1_url', $postTilesSettingsPage); ?>">
+								<?php the_field('post_tiles_1_title', $postTilesSettingsPage); ?>
+							</a></h3>
+					<?php else: ?>
+						<h3><a href="/post-tiles-1">Post Tiles 1</a></h3>
+					<?php endif; ?>
+					<hr class="short" />
+					<div class="row">
+						<?php
+						if (get_field('post_tile_1_sorting', $postTilesSettingsPage) == 1) {
+							$list1_query_args = array(
+								'post_type' => 'post-tiles-1',
+								'posts_per_page' => 6,
+								'orderby' => 'menu_order',
+								'page-attributes' => 'true',
+								'order' => 'ASC'
+							);
+							$list1_query = new WP_Query($list1_query_args);
+						} else {
+							$list1_query_args = array(
+								'post_type' => 'post-tiles-1',
+								'posts_per_page' => 6,
+								'orderby' => 'date',
+								'order' => 'DESC'
+							);
+							$list1_query = new WP_Query($list1_query_args);
+						}
+						if ($list1_query->have_posts()): ?>
+							<!-- begin loop -->
+							<?php while ($list1_query->have_posts()):
+								$list1_query->the_post(); ?>
+								<article class="home-initiative col-lg-3">
+									<div class="article-text">
+										<p class="article-title"><a href="<?php the_permalink() ?>"><?php the_title(); ?></a></p>
+										<p><?php the_field('story_summary'); ?></p>
+									</div>
+								</article>
+							<?php endwhile; ?>
+						<?php else: ?>
+							<article class="col-lg-3 text-center empty">
+								<p>No initiatives to mention.</p>
+							</article>
+						<?php endif; ?>
+						<?php wp_reset_postdata(); ?>
+					</div>
+					<?php if (get_field('show_view_all_post_tiles_1_on_homepage', $postTilesSettingsPage) == 1): ?>
+						<div class="view-all">
+							<a href="<?php the_field('post_tiles_1_url', $postTilesSettingsPage); ?>"
+								class="btn btn-primary-outline">View All</a>
+						</div>
+					<?php else: ?>
+					<?php endif ?>
+				</div>
+			</section>
+		<?php endif ?>
+	<?php else: ?>
+
+	<?php endif; ?>
+	<?php if (get_field('show_post_tiles_2_on_homepage', $postTilesSettingsPage) == 1): ?>
+		<?php if (get_field('post_tiles_2_before_after_homepage_featured_blocks', $postTilesSettingsPage) == 1): ?>
+			<section class="highlights check-2">
+				<div class="inner-wrap">
+					<?php if (get_field('post_tiles_2_title', $postTilesSettingsPage)): ?>
+						<h3><a href="<?php the_field('post_tiles_2_url', $postTilesSettingsPage); ?>">
+								<?php the_field('post_tiles_2_title', $postTilesSettingsPage); ?>
+							</a></h3>
+					<?php else: ?>
+						<h3><a href="/post-tiles-2">Post Tiles 2</a></h3>
+					<?php endif; ?>
+					<hr class="short" />
+					<div class="row">
+						<?php
+						if (get_field('post_tile_2_sorting', $postTilesSettingsPage) == 1) {
+							$list2_query_args = array(
+								'post_type' => 'post-tiles-2',
+								'posts_per_page' => 6,
+								'orderby' => 'menu_order',
+								'page-attributes' => 'true',
+								'order' => 'ASC'
+							);
+							$list2_query = new WP_Query($list2_query_args);
+						} else {
+							$list2_query_args = array(
+								'post_type' => 'post-tiles-2',
+								'posts_per_page' => 6,
+								'orderby' => 'date',
+								'order' => 'DESC'
+							);
+							$list2_query = new WP_Query($list2_query_args);
+						}
+						if ($list2_query->have_posts()): ?>
+
+							<!-- begin loop -->
+							<?php while ($list2_query->have_posts()):
+								$list2_query->the_post(); ?>
+								<article class="highlight col-lg-3">
+									<div class="article-text">
+										<p class="article-title"><a href="<?php the_permalink() ?>"><?php the_title(); ?></a></p>
+										<p><?php the_field('story_summary'); ?></p>
+									</div>
+								</article>
+							<?php endwhile; ?>
+						<?php else: ?>
+							<article class="col-lg-3 text-center empty">
+								<p>No highlights to mention.</p>
+							</article>
+						<?php endif; ?>
+
+
+
+						<?php wp_reset_postdata(); ?>
+					</div>
+					<?php if (get_field('show_view_all_post_tiles_2_on_homepage', $postTilesSettingsPage) == 1): ?>
+						<div class="view-all">
+							<a href="<?php the_field('post_tiles_2_url', $postTilesSettingsPage); ?>"
+								class="btn btn-primary-outline">View All</a>
+						</div>
+					<?php else: ?>
+					<?php endif ?>
+
+				</div>
+			</section>
+		<?php endif ?>
+	<?php else: ?>
+
+	<?php endif; ?>
+	<?php if (get_field('show_post_tiles_3_on_homepage', $postTilesSettingsPage) == 1): ?>
+		<?php if (get_field('post_tiles_3_before_after_homepage_featured_blocks', $postTilesSettingsPage) == 1): ?>
+			<section class="initiatives check-3">
+				<div class="inner-wrap">
+					<?php if (get_field('post_tiles_3_title', $postTilesSettingsPage)): ?>
+						<h3><a href="<?php the_field('post_tiles_3_url', $postTilesSettingsPage); ?>">
+								<?php the_field('post_tiles_3_title', $postTilesSettingsPage); ?>
+							</a></h3>
+					<?php else: ?>
+						<h3><a href="/post-tiles-3">Post Tiles 3</a></h3>
+					<?php endif; ?>
+					<hr class="short" />
+					<div class="row">
+						<?php
+						if (get_field('post_tile_3_sorting', $postTilesSettingsPage) == 1) {
+							$list3_query_args = array(
+								'post_type' => 'post-tiles-3',
+								'posts_per_page' => 6,
+								'orderby' => 'menu_order',
+								'page-attributes' => 'true',
+								'order' => 'ASC'
+							);
+							$list3_query = new WP_Query($list3_query_args);
+						} else {
+							$list3_query_args = array(
+								'post_type' => 'post-tiles-3',
+								'posts_per_page' => 6,
+								'orderby' => 'date',
+								'order' => 'DESC'
+							);
+							$list3_query = new WP_Query($list3_query_args);
+						}
+						if ($list3_query->have_posts()): ?>
+
+							<!-- begin loop -->
+							<?php while ($list3_query->have_posts()):
+								$list3_query->the_post(); ?>
+								<article class="home-initiative col-lg-3">
+									<div class="article-text">
+										<p class="article-title"><a href="<?php the_permalink() ?>"><?php the_title(); ?></a></p>
+										<p><?php the_field('story_summary'); ?></p>
+									</div>
+								</article>
+							<?php endwhile; ?>
+						<?php else: ?>
+							<article class="col-lg-3 text-center empty">
+								<p>No initiatives to mention.</p>
+							</article>
+						<?php endif; ?>
+						<?php wp_reset_postdata(); ?>
+					</div>
+					<?php if (get_field('show_view_all_post_tiles_3_on_homepage', $postTilesSettingsPage) == 1): ?>
+						<div class="view-all">
+							<a href="<?php the_field('post_tiles_3_url', $postTilesSettingsPage); ?>"
+								class="btn btn-primary-outline">View All</a>
+						</div>
+					<?php else: ?>
+					<?php endif ?>
+
+				</div>
+			</section>
+		<?php endif ?>
+	<?php else: ?>
+
+	<?php endif; ?>
+	<?php if (get_field('show_post_tiles_4_on_homepage', $postTilesSettingsPage) == 1): ?>
+		<?php if (get_field('post_tiles_4_before_after_homepage_featured_blocks', $postTilesSettingsPage) == 1): ?>
+			<section class="highlights check-4">
+				<div class="inner-wrap">
+					<?php if (get_field('post_tiles_4_title', $postTilesSettingsPage)): ?>
+						<h3><a href="<?php the_field('post_tiles_4_url', $postTilesSettingsPage); ?>">
+								<?php the_field('post_tiles_4_title', $postTilesSettingsPage); ?>
+							</a></h3>
+					<?php else: ?>
+						<h3><a href="/post-tiles-4">Post Tiles 4</a></h3>
+					<?php endif; ?>
+					<hr class="short" />
+					<div class="row">
+						<?php
+						if (get_field('post_tile_4_sorting', $postTilesSettingsPage) == 1) {
+							$list4_query_args = array(
+								'post_type' => 'post-tiles-4',
+								'posts_per_page' => 6,
+								'orderby' => 'menu_order',
+								'page-attributes' => 'true',
+								'order' => 'ASC'
+							);
+							$list4_query = new WP_Query($list4_query_args);
+						} else {
+							$list4_query_args = array(
+								'post_type' => 'post-tiles-4',
+								'posts_per_page' => 6,
+								'orderby' => 'date',
+								'order' => 'DESC'
+							);
+							$list4_query = new WP_Query($list4_query_args);
+						}
+						if ($list4_query->have_posts()): ?>
+
+							<!-- begin loop -->
+							<?php while ($list4_query->have_posts()):
+								$list4_query->the_post(); ?>
+								<article class="highlight col-lg-3">
+									<div class="article-text">
+										<p class="article-title"><a href="<?php the_permalink() ?>"><?php the_title(); ?></a></p>
+										<p><?php the_field('story_summary'); ?></p>
+									</div>
+								</article>
+							<?php endwhile; ?>
+						<?php else: ?>
+							<article class="col-lg-3 text-center empty">
+								<p>No highlights to mention.</p>
+							</article>
+						<?php endif; ?>
+
+
+
+						<?php wp_reset_postdata(); ?>
+					</div>
+					<?php if (get_field('show_view_all_post_tiles_4_on_homepage', $postTilesSettingsPage) == 1): ?>
+						<div class="view-all">
+							<a href="<?php the_field('post_tiles_4_url', $postTilesSettingsPage); ?>"
+								class="btn btn-primary-outline">View All</a>
+						</div>
+					<?php else: ?>
+					<?php endif ?>
+
+				</div>
+			</section>
+		<?php endif ?>
+	<?php else: ?>
+
+	<?php endif; ?>
+	</div>
+	<section>
+		<?php if (have_posts()):
+			while (have_posts()):
+				the_post(); ?>
+				<?php the_content(); ?>
+			<?php endwhile; endif; ?>
+		<div class="custom-image-box-container block-one container stories">
+			<div class="row">
+				<div class="col-lg img-container">
+					<img class="img-fluid" src="<?php the_field('block_image_one'); ?>"
+						alt="<?php the_field('block_title_one'); ?> Featured Image" />
+				</div>
+				<div class="col-lg txt-container">
+					<h3><?php the_field('block_title_one'); ?></h3>
+					<hr class="short" />
+					<p><?php the_field('block_content_one'); ?></p>
+					<?php if (get_field('block_link_1_external', $homePage) == 0): ?>
+						<a href="<?php the_field('block_link_one'); ?>" class="btn btn-primary">
+							<?php if (get_field('block_link_text_one', $homePage)): ?>
+								<?php echo get_field('block_link_text_one'); ?>
+							<?php else: ?>
+								Learn More
+							<?php endif ?>
+						</a>
+					<?php endif ?>
+					<?php if (get_field('block_link_1_external', $homePage) == 1): ?>
+						<a href="<?php the_field('block_external_link_one'); ?>" target="_blank"
+							class="btn btn-primary ext">
+							<?php if (get_field('block_link_text_one', $homePage)): ?>
+								<?php echo get_field('block_link_text_one'); ?>
+							<?php else: ?>
+								Learn More
+							<?php endif ?>
+						</a>
+					<?php endif ?>
+				</div>
+			</div>
+		</div>
+		<div class="custom-image-box-container block-two container stories">
+			<div class="row">
+				<div class="col-lg img-container">
+					<img class="img-fluid" src="<?php the_field('block_image_two'); ?>"
+						alt="<?php the_field('block_title_two'); ?> Featured Image" />
+				</div>
+				<div class="col-lg txt-container">
+					<h3><?php the_field('block_title_two'); ?></h3>
+					<hr class="short" />
+					<p><?php the_field('block_content_two'); ?></p>
+					<?php if (get_field('block_link_2_external', $homePage) == 0): ?>
+						<a href="<?php the_field('block_link_two'); ?>" class="btn btn-primary">
+							<?php if (get_field('block_link_text_two', $homePage) != ""): ?>
+								<?php echo get_field('block_link_text_two'); ?>
+							<?php else: ?>
+								Learn More
+							<?php endif ?>
+						</a>
+					<?php endif ?>
+					<?php if (get_field('block_link_2_external', $homePage) == 1): ?>
+						<a href="<?php the_field('block_external_link_two'); ?>" target="_blank"
+							class="btn btn-primary ext">
+							<?php if (get_field('block_link_text_two', $homePage) != ""): ?>
+								<?php echo get_field('block_link_text_two'); ?>
+							<?php else: ?>
+								Learn More
+							<?php endif ?>
+						</a>
+					<?php endif ?>
+				</div>
+			</div>
+		</div>
+		<div class="custom-image-box-container block-three container stories">
+			<div class="row">
+				<div class="col-lg img-container">
+					<img class="img-fluid" src="<?php the_field('block_image_three'); ?>"
+						alt="<?php the_field('block_title_three'); ?> Featured Image" />
+				</div>
+				<div class="col-lg txt-container">
+					<h3><?php the_field('block_title_three'); ?></h3>
+					<hr class="short" />
+					<p><?php the_field('block_content_three'); ?></p>
+					<?php if (get_field('block_link_3_external', $homePage) == 0): ?>
+						<a href="<?php the_field('block_link_three'); ?>" class="btn btn-primary">
+							<?php if (get_field('block_link_text_three', $homePage) != ""): ?>
+								<?php echo get_field('block_link_text_three'); ?>
+							<?php else: ?>
+								Learn More
+							<?php endif ?>
+						</a>
+					<?php endif ?>
+					<?php if (get_field('block_link_3_external', $homePage) == 1): ?>
+						<a href="<?php the_field('block_external_link_three'); ?>" target="_blank"
+							class="btn btn-primary ext">
+							<?php if (get_field('block_link_text_three', $homePage) != ""): ?>
+								<?php echo get_field('block_link_text_three'); ?>
+							<?php else: ?>
+								Learn More
+							<?php endif ?>
+						</a>
+					<?php endif ?>
+				</div>
+			</div>
+		</div>
+		<div class="custom-image-box-container block-four container stories">
+			<div class="row">
+				<div class="col-lg img-container">
+					<img class="img-fluid" src="<?php the_field('block_image_four'); ?>"
+						alt="<?php the_field('block_title_four'); ?> Featured Image" />
+				</div>
+				<div class="col-lg txt-container">
+					<h3><?php the_field('block_title_four'); ?></h3>
+					<hr class="short" />
+					<p><?php the_field('block_content_four'); ?></p>
+					<?php if (get_field('block_link_4_external', $homePage) == 0): ?>
+						<a href="<?php the_field('block_link_four'); ?>" class="btn btn-primary">
+							<?php if (get_field('block_link_text_four', $homePage) != ""): ?>
+								<?php echo get_field('block_link_text_four'); ?>
+							<?php else: ?>
+								Learn More
+							<?php endif ?>
+						</a>
+					<?php endif ?>
+					<?php if (get_field('block_link_4_external', $homePage) == 1): ?>
+						<a href="<?php the_field('block_external_link_four'); ?>" target="_blank"
+							class="btn btn-primary ext">
+							<?php if (get_field('block_link_text_four', $homePage) != ""): ?>
+								<?php echo get_field('block_link_text_four'); ?>
+							<?php else: ?>
+								Learn More
+							<?php endif ?>
+						</a>
+					<?php endif ?>
+				</div>
+			</div>
+		</div>
+	</section>
+	<div class="lists">
+		<?php if (get_field('show_post_tiles_1_on_homepage', $postTilesSettingsPage) == 1): ?>
+			<?php if (get_field('post_tiles_1_before_after_homepage_featured_blocks', $postTilesSettingsPage) == 0): ?>
+				<section class="initiatives check-1">
+					<div class="inner-wrap">
+						<?php
+						$postTilesSettingsPage = get_page_by_path('post-tiles-settings', '', 'page');
+						if (get_field('post_tiles_1_title', $postTilesSettingsPage)): ?>
+							<h3><a href="<?php the_field('post_tiles_1_url', $postTilesSettingsPage); ?>">
+									<?php the_field('post_tiles_1_title', $postTilesSettingsPage); ?>
+								</a></h3>
+						<?php else: ?>
+							<h3><a href="/post-tiles-1">Post Tiles 1</a></h3>
+						<?php endif; ?>
+						<hr class="short" />
+						<div class="row">
+							<?php
+							if (get_field('post_tile_1_sorting', $postTilesSettingsPage) == 1) {
+								$list1_query_args = array(
+									'post_type' => 'post-tiles-1',
+									'posts_per_page' => 6,
+									'orderby' => 'menu_order',
+									'page-attributes' => 'true',
+									'order' => 'ASC'
+								);
+								$list1_query = new WP_Query($list1_query_args);
+							} else {
+								$list1_query_args = array(
+									'post_type' => 'post-tiles-1',
+									'posts_per_page' => 6,
+									'orderby' => 'date',
+									'order' => 'DESC'
+								);
+								$list1_query = new WP_Query($list1_query_args);
+							}
+							if ($list1_query->have_posts()): ?>
+								<!-- begin loop -->
+								<?php while ($list1_query->have_posts()):
+									$list1_query->the_post(); ?>
+									<article class="home-initiative col-lg-3">
+										<div class="article-text">
+											<p class="article-title"><a href="<?php the_permalink() ?>"><?php the_title(); ?></a></p>
+											<p><?php the_field('story_summary'); ?></p>
+										</div>
+									</article>
+								<?php endwhile; ?>
+							<?php else: ?>
+								<article class="col-lg-3 text-center empty">
+									<p>No initiatives to mention.</p>
+								</article>
+							<?php endif; ?>
+							<?php wp_reset_postdata(); ?>
+						</div>
+						<?php if (get_field('show_view_all_post_tiles_1_on_homepage', $postTilesSettingsPage) == 1): ?>
+							<div class="view-all">
+								<a href="<?php the_field('post_tiles_1_url', $postTilesSettingsPage); ?>"
+									class="btn btn-primary-outline">View All</a>
+							</div>
+						<?php else: ?>
+						<?php endif ?>
+					</div>
+				</section>
+			<?php endif ?>
+		<?php else: ?>
+
+		<?php endif; ?>
+		<?php if (get_field('show_post_tiles_2_on_homepage', $postTilesSettingsPage) == 1): ?>
+			<?php if (get_field('post_tiles_2_before_after_homepage_featured_blocks', $postTilesSettingsPage) == 0): ?>
+				<section class="highlights check-2">
+					<div class="inner-wrap">
+						<?php if (get_field('post_tiles_2_title', $postTilesSettingsPage)): ?>
+							<h3><a href="<?php the_field('post_tiles_2_url', $postTilesSettingsPage); ?>">
+									<?php the_field('post_tiles_2_title', $postTilesSettingsPage); ?>
+								</a></h3>
+						<?php else: ?>
+							<h3><a href="/post-tiles-2">Post Tiles 2</a></h3>
+						<?php endif; ?>
+						<hr class="short" />
+						<div class="row">
+							<?php
+							if (get_field('post_tile_2_sorting', $postTilesSettingsPage) == 1) {
+								$list2_query_args = array(
+									'post_type' => 'post-tiles-2',
+									'posts_per_page' => 6,
+									'orderby' => 'menu_order',
+									'page-attributes' => 'true',
+									'order' => 'ASC'
+								);
+								$list2_query = new WP_Query($list2_query_args);
+							} else {
+								$list2_query_args = array(
+									'post_type' => 'post-tiles-2',
+									'posts_per_page' => 6,
+									'orderby' => 'date',
+									'order' => 'DESC'
+								);
+								$list2_query = new WP_Query($list2_query_args);
+							}
+							if ($list2_query->have_posts()): ?>
+
+								<!-- begin loop -->
+								<?php while ($list2_query->have_posts()):
+									$list2_query->the_post(); ?>
+									<article class="highlight col-lg-3">
+										<div class="article-text">
+											<p class="article-title"><a href="<?php the_permalink() ?>"><?php the_title(); ?></a></p>
+											<p><?php the_field('story_summary'); ?></p>
+										</div>
+									</article>
+								<?php endwhile; ?>
+							<?php else: ?>
+								<article class="col-lg-3 text-center empty">
+									<p>No highlights to mention.</p>
+								</article>
+							<?php endif; ?>
+
+
+
+							<?php wp_reset_postdata(); ?>
+						</div>
+						<?php if (get_field('show_view_all_post_tiles_2_on_homepage', $postTilesSettingsPage) == 1): ?>
+							<div class="view-all">
+								<a href="<?php the_field('post_tiles_2_url', $postTilesSettingsPage); ?>"
+									class="btn btn-primary-outline">View All</a>
+							</div>
+						<?php else: ?>
+						<?php endif ?>
+
+					</div>
+				</section>
+			<?php endif ?>
+		<?php else: ?>
+
+		<?php endif; ?>
+		<?php if (get_field('show_post_tiles_3_on_homepage', $postTilesSettingsPage) == 1): ?>
+			<?php if (get_field('post_tiles_3_before_after_homepage_featured_blocks', $postTilesSettingsPage) == 0): ?>
+				<section class="initiatives check-3">
+					<div class="inner-wrap">
+						<?php if (get_field('post_tiles_3_title', $postTilesSettingsPage)): ?>
+							<h3><a href="<?php the_field('post_tiles_3_url', $postTilesSettingsPage); ?>">
+									<?php the_field('post_tiles_3_title', $postTilesSettingsPage); ?>
+								</a></h3>
+						<?php else: ?>
+							<h3><a href="/post-tiles-3">Post Tiles 3</a></h3>
+						<?php endif; ?>
+						<hr class="short" />
+						<div class="row">
+							<?php
+							if (get_field('post_tile_3_sorting', $postTilesSettingsPage) == 1) {
+								$list3_query_args = array(
+									'post_type' => 'post-tiles-3',
+									'posts_per_page' => 6,
+									'orderby' => 'menu_order',
+									'page-attributes' => 'true',
+									'order' => 'ASC'
+								);
+								$list3_query = new WP_Query($list3_query_args);
+							} else {
+								$list3_query_args = array(
+									'post_type' => 'post-tiles-3',
+									'posts_per_page' => 6,
+									'orderby' => 'date',
+									'order' => 'DESC'
+								);
+								$list3_query = new WP_Query($list3_query_args);
+							}
+							if ($list3_query->have_posts()): ?>
+
+								<!-- begin loop -->
+								<?php while ($list3_query->have_posts()):
+									$list3_query->the_post(); ?>
+									<article class="home-initiative col-lg-3">
+										<div class="article-text">
+											<p class="article-title"><a href="<?php the_permalink() ?>"><?php the_title(); ?></a></p>
+											<p><?php the_field('story_summary'); ?></p>
+										</div>
+									</article>
+								<?php endwhile; ?>
+							<?php else: ?>
+								<article class="col-lg-3 text-center empty">
+									<p>No initiatives to mention.</p>
+								</article>
+							<?php endif; ?>
+							<?php wp_reset_postdata(); ?>
+						</div>
+						<?php if (get_field('show_view_all_post_tiles_3_on_homepage', $postTilesSettingsPage) == 1): ?>
+							<div class="view-all">
+								<a href="<?php the_field('post_tiles_3_url', $postTilesSettingsPage); ?>"
+									class="btn btn-primary-outline">View All</a>
+							</div>
+						<?php else: ?>
+						<?php endif ?>
+
+					</div>
+				</section>
+			<?php endif ?>
+		<?php else: ?>
+
+		<?php endif; ?>
+		<?php if (get_field('show_post_tiles_4_on_homepage', $postTilesSettingsPage) == 1): ?>
+			<?php if (get_field('post_tiles_4_before_after_homepage_featured_blocks', $postTilesSettingsPage) == 0): ?>
+				<section class="highlights check-4">
+					<div class="inner-wrap">
+						<?php if (get_field('post_tiles_4_title', $postTilesSettingsPage)): ?>
+							<h3><a href="<?php the_field('post_tiles_4_url', $postTilesSettingsPage); ?>">
+									<?php the_field('post_tiles_4_title', $postTilesSettingsPage); ?>
+								</a></h3>
+						<?php else: ?>
+							<h3><a href="/post-tiles-4">Post Tiles 4</a></h3>
+						<?php endif; ?>
+						<hr class="short" />
+						<div class="row">
+							<?php
+							if (get_field('post_tile_4_sorting', $postTilesSettingsPage) == 1) {
+								$list4_query_args = array(
+									'post_type' => 'post-tiles-4',
+									'posts_per_page' => 6,
+									'orderby' => 'menu_order',
+									'page-attributes' => 'true',
+									'order' => 'ASC'
+								);
+								$list4_query = new WP_Query($list4_query_args);
+							} else {
+								$list4_query_args = array(
+									'post_type' => 'post-tiles-4',
+									'posts_per_page' => 6,
+									'orderby' => 'date',
+									'order' => 'DESC'
+								);
+								$list4_query = new WP_Query($list4_query_args);
+							}
+							if ($list4_query->have_posts()): ?>
+
+								<!-- begin loop -->
+								<?php while ($list4_query->have_posts()):
+									$list4_query->the_post(); ?>
+									<article class="highlight col-lg-3">
+										<div class="article-text">
+											<p class="article-title"><a href="<?php the_permalink() ?>"><?php the_title(); ?></a></p>
+											<p><?php the_field('story_summary'); ?></p>
+										</div>
+									</article>
+								<?php endwhile; ?>
+							<?php else: ?>
+								<article class="col-lg-3 text-center empty">
+									<p>No highlights to mention.</p>
+								</article>
+							<?php endif; ?>
+
+
+
+							<?php wp_reset_postdata(); ?>
+						</div>
+						<?php if (get_field('show_view_all_post_tiles_4_on_homepage', $postTilesSettingsPage) == 1): ?>
+							<div class="view-all">
+								<a href="<?php the_field('post_tiles_4_url', $postTilesSettingsPage); ?>"
+									class="btn btn-primary-outline">View All</a>
+							</div>
+						<?php else: ?>
+						<?php endif ?>
+
+					</div>
+				</section>
+			<?php endif ?>
+		<?php else: ?>
+
+		<?php endif; ?>
+</main>
+<?php
+get_footer();

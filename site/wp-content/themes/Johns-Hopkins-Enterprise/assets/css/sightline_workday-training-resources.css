@@ -1,0 +1,357 @@
+.workday-learning-wrapper {
+    width: 986.92px;
+    align-items: center;
+
+}
+
+.workday-learning-title {
+    align-self: stretch;
+    color: #002D72;
+    font-size: 36px;
+    font-family: "Roboto Slab", serif;
+    font-weight: 700;
+    line-height: 29px;
+}
+
+.underline {
+    width: 74px;
+    height: 0;
+    outline: 6px #93397F solid;
+    outline-offset: -3px;
+}
+
+.learning-content {
+    width: 489px;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+}
+
+
+.item-title {
+    color: #012D72;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.item-description {
+    width: 489px;
+    color: #3A3B3B;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.workday-image {
+    width: 464.92px;
+    height: 464.92px;
+    position: absolute;
+}
+
+.data-governance-wrapper {
+    height: 230px;
+    padding: 28px 24px;
+    background: #F6F6F5;
+    display: inline-flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 24px;
+    display: flex;
+    align-items: center;
+    justify-self: center;
+}
+
+.data-governance-content-wrapper {
+    width: 986.92px;
+    position: relative;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 28px 24px;
+}
+
+.full-width {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -44vw;
+    margin-right: -32vw;
+}
+
+
+.data-governance-image {
+    width: 182px;
+    height: 182px;
+}
+
+.data-governance-content {
+    width: 326px;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 17px;
+}
+
+.data-governance-title {
+    align-self: stretch;
+    color: #002D72;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 29px;
+}
+
+.data-governance-description {
+    align-self: stretch;
+    color: black;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.responsive-image {
+    width: 1440px;
+    /* Set width */
+    height: 557px;
+    /* Set height */
+    display: block;
+    /* Optional: allows for centering */
+    margin: 0 auto;
+    /* Optional: centers the image in the container */
+}
+
+.learn-more-button {
+    margin-top: 2em;
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 768px) {
+
+    .workday-learning-wrapper,
+    .data-governance-content-wrapper {
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        padding: 20px;
+    }
+
+    .learning-content,
+    .item-description,
+    .data-governance-content {
+        width: 100%;
+    }
+
+    .workday-learning-title {
+        font-size: 28px;
+        line-height: 1.2;
+    }
+
+    .item-title {
+        font-size: 20px;
+    }
+
+    .item-description {
+        font-size: 16px;
+    }
+
+    .workday-image,
+    .data-governance-image {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .data-governance-wrapper {
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        padding: 20px;
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+
+    .responsive-image {
+        width: 100%;
+        height: auto;
+    }
+
+    .full-width {
+        margin-left: 0;
+        margin-right: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+    }
+
+    .learn-more-button {
+        width: 100%;
+        text-align: center;
+    }
+
+    .learn-more-button .btn {
+        width: 100%;
+    }
+}
+
+/* Medium Mobile (481px-767px)*/
+
+@media (min-width: 481px) and (max-width: 767px) {
+    .workday-learning-wrapper,
+    .data-governance-content-wrapper {
+      flex-direction: column;
+      width: 100%;
+      height: auto;
+      padding: 20px;
+    }
+  
+    .workday-learning-title {
+      font-size: 28px;
+    }
+  
+    .item-title {
+      font-size: 20px;
+    }
+  
+    .item-description,
+    .data-governance-description {
+      font-size: 16px;
+    }
+  
+    .workday-image,
+    .data-governance-image {
+      position: static;
+      width: 100%;
+      height: auto;
+    }
+  
+    .data-governance-wrapper {
+      flex-direction: column;
+      width: 100%;
+      padding: 20px;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+  
+    .responsive-image {
+      width: 100%;
+      height: auto;
+    }
+  
+    .learn-more-button .btn {
+      width: 100%;
+    }
+  }
+
+  /* Tablet (768px-1024px) */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .workday-learning-wrapper,
+    .data-governance-content-wrapper {
+      flex-direction: row;
+      flex-wrap: wrap;
+      width: 100%;
+      height: auto;
+      padding: 32px;
+      justify-content: space-between;
+    }
+  
+    .learning-content,
+    .data-governance-content {
+      width: 100%;
+      margin-bottom: 20px;
+    }
+  
+    .workday-learning-title {
+      font-size: 32px;
+    }
+  
+    .item-title {
+      font-size: 22px;
+    }
+  
+    .item-description,
+    .data-governance-description {
+      font-size: 16px;
+    }
+  
+    .data-governance-wrapper {
+      width: 48%;
+      height: auto;
+      padding: 24px;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+  
+    .workday-image,
+    .data-governance-image {
+      width: 100%;
+      height: auto;
+      position: static;
+    }
+  
+    .responsive-image {
+      width: 100%;
+      height: auto;
+    }
+  
+    .learn-more-button {
+      width: 100%;
+      text-align: center;
+    }
+  }
+  
+  @media (min-width: 977px) and (max-width: 836px) {
+    .workday-learning-wrapper,
+    .data-governance-content-wrapper {
+      flex-direction: row;
+      flex-wrap: wrap;
+      width: 100%;
+      height: auto;
+      padding: 32px;
+      justify-content: space-between;
+    }
+  
+    .learning-content,
+    .data-governance-content {
+      width: 100%;
+      margin-bottom: 20px;
+    }
+  
+    .workday-learning-title {
+      font-size: 32px;
+    }
+  
+    .item-title {
+      font-size: 22px;
+    }
+  
+    .item-description,
+    .data-governance-description {
+      font-size: 16px;
+    }
+  
+    .data-governance-wrapper {
+      width: 48%;
+      height: auto;
+      padding: 24px;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+  
+    .workday-image,
+    .data-governance-image {
+      width: 100%;
+      height: auto;
+      position: static;
+    }
+  
+    .responsive-image {
+      width: 100%;
+      height: auto;
+    }
+  
+    .learn-more-button {
+      width: 100%;
+      text-align: center;
+    }
+  }
+  

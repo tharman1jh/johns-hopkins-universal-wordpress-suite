@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="55" height="25" viewBox="0 0 55 25">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #0078d3;
+      }
+
+      .cls-1, .cls-2 {
+        fill-rule: evenodd;
+      }
+
+      .cls-2 {
+        fill: #cf4520;
+      }
+    </style>
+  </defs>
+  <g id="Artboard_1" data-name="Artboard 1">
+    <g id="style_3" data-name="style 3">
+      <path class="cls-1" d="M2,2H21.429V23H2V2Z"/>
+      <path class="cls-2" d="M33.571,2H53V23H33.571V2Z"/>
+    </g>
+  </g>
+</svg>

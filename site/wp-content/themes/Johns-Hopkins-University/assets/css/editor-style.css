@@ -1,0 +1,306 @@
+@charset "utf-8";
+/* CSS Document */
+@import url("https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css");
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css");
+@import url("https://use.typekit.net/btq2ouq.css");
+/*
+Gutenber Custom Editor Styles
+*/
+@font-face {
+font-family: "Roboto Slab", serif;
+font-weight: 700;
+font-style: normal;
+}
+@font-face {
+  font-family: "Work Sans", sans-serif;
+font-weight: 400;
+font-style: normal;
+}
+@font-face {
+font-family: "freight-text-pro", serif;
+font-weight: 500;
+font-style: italic;
+}
+
+body{
+	font-family: "Work Sans", sans-serif;
+	color: #000;
+	font-size: 18px;
+}
+
+h3{
+	font-family: "Roboto Slab", serif;
+	font-size: 36px;
+	margin-bottom: 10px;
+}
+hr, .hr{
+	border-top: 7px solid #418FDE;
+	outline: 0;
+	background-color: transparent;
+	height: 0px;
+	width: 100%;
+	margin: 1.5em 0;
+	opacity: 1;
+	overflow: hidden;
+}
+hr.short, .hr-short{
+	border-top: 7px solid #418FDE;
+	outline: 0;
+	background-color: transparent;
+	height: 0px;
+	width: 15%;
+	margin: 1.5em 0;
+	opacity: 1;
+	overflow: hidden;
+}
+.wp-block img:not([draggable]),.wp-block svg:not([draggable]) {
+     pointer-events:auto !important; 
+}
+.css-gs29zv{
+	display: none !important;
+	visibility: hidden !important;
+}
+.note{
+	background: #e4f3f7;
+	padding: 10px 20px;
+	border-left: solid 12px #53bde3;
+	margin-bottom: 20px;
+}
+
+
+/* Stories */
+.block-editor-block-list__layout .wp-block:nth-child(even) .custom-image-box-container .row{
+	flex-direction: row;
+}
+.block-editor-block-list__layout .wp-block:nth-child(odd) .custom-image-box-container .row{
+	flex-direction: row-reverse;
+}
+.custom-image-box-container:nth-child(even) .row{
+	flex-direction: row;
+}
+.custom-image-box-container:nth-child(odd) .row{
+	flex-direction: row-reverse;
+	margin: 3em 0;
+}
+.inline{
+	display: flex;
+}
+.url-input{
+	display: inline-block;
+	margin-left: 10px;
+	border: solid 1px #efefef;
+	padding: 10px;
+	width: 67%;
+    font-size: 13px;
+}
+.stories .row{
+	
+	position: relative;
+}
+/*.stories .row:nth-child(even){
+	flex-direction: row-reverse;
+}
+.stories .row:nth-child(odd){
+	flex-direction: row;
+	margin: 3em 0;
+}*/
+.stories img{
+	z-index: 1;
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+.stories .img-container {
+  display: inline-block;
+  position: relative;
+width: 350px;
+	height: 350px;
+	padding: 0;
+	cursor: pointer;
+}
+.stories .txt-container{
+	padding: 0 1.5em;
+}
+
+.stories .img-container::after {
+  position: absolute;
+  top: 20px;
+  left: -20px;
+width: 100%;
+	height: 100%;
+  /*border: 2px solid #0072CE;*/
+  content: '';
+	z-index: 9999;
+	pointer-events: none;
+}
+.block-editor-block-inspector{
+	display: none !important;
+}
+.btn-primary, .btn-primary:active{
+	font-family: Inter;
+	font-weight: 500;
+	font-size: 12px;
+	color: #fff !important;
+	background-color: #0072CE;
+	padding: 10px;
+	border-radius: 0;
+	text-transform: uppercase;
+	border: none;
+	letter-spacing: 1px;
+	margin: auto 0;
+}
+.btn-primary:hover{
+	background-color: #002d72;
+	color: #fff;
+	padding: 10px;
+	border-radius: 0;
+	text-transform: uppercase;
+	border: none;
+	margin: auto 0;
+}
+.btn-input{
+	font-family: Inter;
+	font-weight: 400;
+	font-size: 14px;
+	color: #777 !important;
+	background-color: #fefefe;
+	border-top: dashed 1px #999;
+	border-right: dashed 1px #999;
+	border-bottom: dashed 1px #999;
+	border-left: none;
+	padding: 7px 10px;
+	border-radius: 0;
+	text-transform: lowercase;
+	letter-spacing: 1.2px;
+	margin-left: 5px;
+	max-width: 220px;
+	white-space: nowrap !important;
+	overflow: hidden;
+	margin: auto 0;
+}
+.custom-btn-check{
+    position: relative !important;
+    /* clip: rect(0,0,0,0); */
+    pointer-events: auto !important;
+	    margin: 10px;
+	margin-bottom: 0 !important;
+	
+}
+.components-toggle-control .components-base-control__field{
+	margin-bottom: 0 !important;
+}
+.btn-primary-outline{
+	font-family: Inter;
+	font-weight: 700;
+	font-size: 14px;
+	border: solid 3px #002d72 !important;
+	padding: 5px 10px;
+	border-radius: 0;
+	text-transform: uppercase;
+	color: #002d72 !important;
+	letter-spacing: 1px
+}
+.btn-primary-outline:hover{
+	color: #fff !important;
+	background-color: #002d72;
+	padding: 5px 10px;
+	border-radius: 0;
+	text-transform: uppercase;
+	border: solid 3px #002d72;
+}
+.admin .img-container img{
+	background:url("../img/upload-image.png") no-repeat;
+	background-size: cover;
+}
+.styled-btn{
+	font-size: 12px;
+	border: solid 1px darkred !important;
+	padding: 3px 20px;
+	border-radius: 0;
+	text-transform: uppercase;
+	color: darkred;
+	outline: 0;
+	box-shadow: none;
+	margin-top: 20px;
+	width: 100%;
+	text-align: center !important;
+}
+.styled-btn.remove::before{
+	font-family: "Font Awesome 5 Free";
+	content: "\f00d";
+	font-weight: 900;
+	margin-right: 8px;
+	display: block;
+}
+.styled-btn:hover{
+	color: red;
+	background-color: #efefef;
+	padding: 3px 20px;
+	border-radius: 0;
+	text-transform: uppercase;
+	border: solid 1px red !important;
+}
+.is-selected{
+	
+	box-shadow: 0px 0px 25px rgba(0, 114, 206, 0.2);
+}
+.has-child-selected{
+border: solid 1px #0072ce;
+}
+.c-accordion__item .c-accordion__item{
+	margin-left: 1em;
+}
+.custom-info-box-container{
+	position: relative;
+	width: 100%;
+	clear: both;
+	margin: 2.5em 0;
+}
+.custom-info-box-container::before{
+	content: '';
+	border: solid 1px #0072CE;
+	display: block;
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	bottom: -10px;
+	left: -10px;
+}
+.custom-info-box-container .inner-wrap{
+	background: #F0F5FA;
+	display: flex;
+	flex-direction: row;
+	padding: 1.5em;
+}
+.custom-info-box-container .icon-container{
+	width: 15%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin: 0;
+}
+.custom-info-box-container .feature-icon{
+	width: 60px;
+	height: 60px;
+	
+}
+.custom-info-box-container .txt-container{
+	width: 83%;
+	font-family: "Work Sans", sans-serif;
+	font-weight: normal;
+	color: #534A43;
+	font-size: 18px;
+}
+.custom-info-box-container .txt-container h3{
+	font-family: "Work Sans", sans-serif;
+	font-weight: bold;
+	color: #002D72;
+	font-size: 24px;
+	margin: 0.3em 0;
+	padding: 0;
+}
+.custom-info-box-container .txt-container p{
+	padding: 0;
+	margin: 0.3em 0;
+}
+

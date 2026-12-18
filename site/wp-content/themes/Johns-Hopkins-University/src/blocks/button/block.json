@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "customblock/custom-button",
+	"title": "JHU Primary Button",
+	"description": "Block to generate a custom JHU primary button.",
+	"icon": "button",
+	"category": "text",
+	"keywords": [
+		"jhu",
+		"button"
+	],
+	"supports": {
+		"html": false,
+		"className": false
+	},
+	"editorScript": "file:./index.js",
+	"attributes": {
+		"text": {
+			"type": "string",
+			"source": "html",
+			"selector": "a"
+		},
+		"url": {
+			"type": "string",
+			"source": "attribute",
+			"selector": "a",
+			"attribute": "href"
+		},
+		"target": {
+			"type": "string",
+			"source": "attribute",
+			"selector": "a",
+			"attribute": "target"
+		},
+		"checked": {
+			"type": "boolean"
+		}
+	}
+}

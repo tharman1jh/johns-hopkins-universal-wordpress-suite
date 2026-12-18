@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "customblock/custom-feature-box",
+  "title": "JHU Feature Box",
+  "description": "Block to generate a JHU feature box with image, title, body text and optional link button.",
+  "icon": "format-image",
+  "category": "text",
+  "keywords": [
+    "jhu",
+    "feature",
+    "box"
+  ],
+  "supports": {
+    "html": false,
+    "className": false
+  },
+  "editorScript": "file:./index.js",
+  "attributes": {
+    "title": {
+      "type": "string",
+      "source": "html",
+      "selector": "h3"
+    },
+    "body": {
+      "type": "string",
+      "source": "html",
+      "selector": "p"
+    },
+    "imgUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "link_txt": {
+      "source": "children",
+      "selector": "a"
+    },
+    "link_url": {
+      "type": "string",
+      "source": "attribute",
+      "selector": "a",
+      "attribute": "href"
+    },
+    "target": {
+      "type": "string",
+      "source": "attribute",
+      "selector": "a",
+      "attribute": "target"
+    },
+    "checked": {
+      "type": "boolean"
+    }
+  }
+}

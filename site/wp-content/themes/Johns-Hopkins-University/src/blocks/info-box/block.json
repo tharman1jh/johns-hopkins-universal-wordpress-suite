@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "customblock/custom-info-box",
+	"title": "JHU Info Box",
+	"description": "Block to generate a custom JHU information box.",
+	"icon": "format-image",
+	"category": "text",
+	"keywords": [
+		"jhu",
+		"info",
+		"box"
+	],
+	"supports": {
+		"html": false,
+		"className": false
+	},
+	"editorScript": "file:./index.js",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"source": "html",
+			"selector": "h3"
+		},
+		"body": {
+			"type": "string",
+			"source": "html",
+			"selector": "p"
+		},
+		"iconUrl": {
+			"type": "string",
+			"source": "attribute",
+			"selector": "img.feature-icon",
+			"attribute": "src",
+			"default": "/wp-content/themes/Johns-Hopkins-University/assets/img/bookmark-icon.png"
+		}
+	}
+}

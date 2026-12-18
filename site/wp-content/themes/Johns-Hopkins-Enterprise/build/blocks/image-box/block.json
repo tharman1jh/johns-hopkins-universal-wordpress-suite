@@ -1,0 +1,46 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "customblock/custom-imgage-box",
+	"title": "JHU Image Box",
+	"description": "Legacy JHU image box block. Kept registered so previously saved content continues to parse and render.",
+	"icon": "format-image",
+	"category": "text",
+	"keywords": [
+		"jhu",
+		"image",
+		"box"
+	],
+	"supports": {
+		"html": false,
+		"className": false
+	},
+	"editorScript": "file:./index.js",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"source": "html",
+			"selector": "h3"
+		},
+		"body": {
+			"type": "string",
+			"source": "html",
+			"selector": "p"
+		},
+		"imgUrl": {
+			"type": "string",
+			"default": "/wp-content/themes/Johns-Hopkins-Enterprise/assets/img/upload-image.png"
+		},
+		"link_txt": {
+			"type": "array",
+			"source": "children",
+			"selector": "a"
+		},
+		"link_url": {
+			"type": "string",
+			"source": "attribute",
+			"selector": "a",
+			"attribute": "href"
+		}
+	}
+}
