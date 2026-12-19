@@ -1,108 +1,126 @@
 // JavaScript Document
 // Custom JH UNIVERSITY scripts for sites
-/* =========== TAG SITE ==========*/
-if (window.location.href == "https://tag.jhu.edu/about/") {
+/* =========== TAG SITE (env-agnostic) ==========*/
+(function () {
+	var isTag = window.location.host.indexOf('tag.') !== -1;
+	if (!isTag) return;
+	function pathIs(path) {
+		var current = window.location.pathname.replace(/\/+$/, '') || '/';
+		var want = String(path || '').replace(/\/+$/, '') || '/';
+		return current === want;
+	}
+	if (pathIs('/about')) {
+		jQuery(document).ready(function ($) {
+			$('.custom-info-box-container').find('.feature-icon').css('width', '126px');
+			$('.custom-info-box-container').find('.feature-icon').css('height', '120px');
+			// Use site-relative/media URLs configured in content when possible; legacy icon swap removed (hardcoded prod URLs).
+		});
+	}
 	jQuery(document).ready(function ($) {
-		$('.custom-info-box-container').find('.feature-icon').css('width', '126px');
-		$('.custom-info-box-container').find('.feature-icon').css('height', '120px');
-		$('.custom-info-box-container:nth-child(3)').find('.feature-icon').attr('src', 'http://tag.jhu.edu/wp-content/uploads/sites/67/Technology.svg');
-		$('.custom-info-box-container:nth-child(4)').find('.feature-icon').attr('src', 'http://tag.jhu.edu/wp-content/uploads/sites/67/Acceleration.svg');
-		$('.custom-info-box-container:nth-child(5)').find('.feature-icon').attr('src', 'http://tag.jhu.edu/wp-content/uploads/sites/67/Group.svg');
-	})
-}
-if (window.location.host == "tag.jhu.edu") {
-	jQuery(document).ready(function ($) {
-		$('#locationInfo').append('<div class="row"><div class="col-4"><ul class="list-unstyled"><li><a href="/annual-reports" class="font-weight-bold"><strong>Annual Reports</strong></a></li></ul></div><div class="col-4"><ul class="list-unstyled"><li><a href="https://jobs.jhu.edu/search/?createNewAlert=false&q=%22technology+acceleration+group%22&optionsFacetsDD_facility=&optionsFacetsDD_dept=&optionsFacetsDD_shifttype=&optionsFacetsDD_customfield1=&optionsFacetsDD_state=" class="font-weight-bold" target="_blank"><strong>TAG Careers</strong></a></li></ul></div></div>');
+		if ($('#locationInfo').length && !$('#locationInfo').data('jhu-tag-links')) {
+			$('#locationInfo').data('jhu-tag-links', true);
+			$('#locationInfo').append('<div class="row"><div class="col-4"><ul class="list-unstyled"><li><a href="/annual-reports" class="font-weight-bold"><strong>Annual Reports</strong></a></li></ul></div><div class="col-4"><ul class="list-unstyled"><li><a href="https://jobs.jhu.edu/search/?createNewAlert=false&q=%22technology+acceleration+group%22&optionsFacetsDD_facility=&optionsFacetsDD_dept=&optionsFacetsDD_shifttype=&optionsFacetsDD_customfield1=&optionsFacetsDD_state=" class="font-weight-bold" target="_blank" rel="noopener noreferrer"><strong>TAG Careers</strong></a></li></ul></div></div>');
+		}
+	});
+	if (pathIs('/contact')) {
+		jQuery(document).ready(function ($) {
+			$('.row h4').css('display', 'none');
+		});
+	}
+})();
 
-	})
-}
-if (window.location.href == "https://tag.jhu.edu/contact/") {
+/* =========== HR SITE (env-agnostic) ==========*/
+if (window.location.host.indexOf('hr.') !== -1) {
 	jQuery(document).ready(function ($) {
-		$('.row h4').css('display', 'none');
+		if ($('#locationInfo').length && !$('#locationInfo').data('jhu-hr-footer')) {
+			$('#locationInfo').data('jhu-hr-footer', true);
+			$('#locationInfo').append('<div class="row"><div class="col"><ul id="footerCol1" class="list-unstyled"></ul></div><div class="col"><ul id="footerCol2" class="list-unstyled"></ul></div></div>');
+			$('#footerCol1').append('<ul class="list-unstyled"><li><strong>Explore:</strong></li></ul><ul class="list-unstyled"><li><a href="/working-here" class="font-weight-bold">Working Here</a></li></ul><ul class="list-unstyled"><li><a href="/benefits-worklife" class="font-weight-bold">Benefits & Worklife</a></li></ul><ul class="list-unstyled"><li><a href="/career-navigation" class="font-weight-bold">Career Navigation</a></li></ul><ul class="list-unstyled"><li><a href="/hr-team-contacts" class="font-weight-bold">HR Team & Contacts</a></li></ul>');
+			$('#footerCol2').append('<ul class="list-unstyled"><li><strong>Quick Links:</strong></li></ul><ul class="list-unstyled"><li><a href="https://www.jhu.edu" target="_blank" rel="noopener noreferrer" class="font-weight-bold">Johns Hopkins University</a></li></ul><ul class="list-unstyled"><li><a href="/benefits-worklife/resources/important-legal-notices/" class="font-weight-bold">Important Regulatory Notices</a></li></ul><ul class="list-unstyled"><li><a href="https://it.johnshopkins.edu/policies-privacystatement" target="_blank" rel="noopener noreferrer" class="font-weight-bold">Privacy Statement</a></li></ul>');
+		}
 	});
 }
 
-/* =========== HR SITE ==========*/
-if (window.location.host == "hr.jhu.edu") {
-	jQuery(document).ready(function ($) {
-		$('#locationInfo').append(`<div class="row"><div class="col"><ul id="footerCol1" class="list-unstyled"></ul></div><div class="col"><ul id="footerCol2" class="list-unstyled"></ul></div></div>`);
-		$('#footerCol1').append('<ul class="list-unstyled"><li><strong>Explore:</strong></li></ul><ul class="list-unstyled"><li><a href="/working-here" class="font-weight-bold">Working Here</a></li></ul><ul class="list-unstyled"><li><a href="/benefits-worklife" class="font-weight-bold">Benefits & Worklife</a></li></ul><ul class="list-unstyled"><li><a href="/career-navigation" class="font-weight-bold">Career Navigation</a></li></ul><ul class="list-unstyled"><li><a href="/hr-team-contacts" class="font-weight-bold">HR Team & Contacts</a></li></ul>');
-		$('#footerCol2').append('<ul class="list-unstyled"><li><strong>Quick Links:</strong></li></ul><ul class="list-unstyled"><li><a href="https://www.jhu.edu" target="_blank" rel="noopener noreferrer" class="font-weight-bold">Johns Hopkins University</a></li></ul><ul class="list-unstyled"><li><a href="/benefits-worklife/resources/important-legal-notices/" class="font-weight-bold">Important Regulatory Notices</a></li></ul><ul class="list-unstyled"><li><a href="https://it.johnshopkins.edu/policies-privacystatement" target="_blank" rel="noopener noreferrer" class="font-weight-bold">Privacy Statement</a></li></ul>');
-		// $('#locationInfo').append(
-		// 	'<div class="col"><div class="col">'
-
-		// )
-	})
-}
-
-/* =========== MAKERSPACE ==========*/
+/* =========== MAKERSPACE (env-agnostic) ==========*/
 $(document).ready(function () {
-	if (window.location.href == "https://makerspace.jhu.edu/events/") {
-		var loadIframe = document.getElementById("iframe");
-		var customIframe = document.createElement("iframe");
-		customIframe.src = "https://jhu.campusgroups.com/events?group_ids=66567";
-		customIframe.width = "1140";
-		customIframe.height = "1024";
-		customIframe.frameBorder = "0";
-		customIframe.scrolling = "0";
-		customIframe.style.border = "none";
-		customIframe.style.background = "white";
-
-		loadIframe.appendChild(customIframe);
+	function pathIs(path){var c=window.location.pathname.replace(/\/+$/, '')||'/';var w=String(path||'').replace(/\/+$/, '')||'/';return c===w;}
+	if (window.location.host.indexOf('makerspace.') !== -1 && pathIs('/events')) {
+		var loadIframe = document.getElementById('iframe');
+		if (loadIframe && !loadIframe.dataset.jhuLoaded) {
+			loadIframe.dataset.jhuLoaded = '1';
+			var customIframe = document.createElement('iframe');
+			customIframe.src = 'https://jhu.campusgroups.com/events?group_ids=66567';
+			customIframe.width = '1140';
+			customIframe.height = '1024';
+			customIframe.style.border = 'none';
+			customIframe.style.background = 'white';
+			customIframe.title = 'Makerspace Events';
+			loadIframe.appendChild(customIframe);
+		}
 	}
 });
-/* =========== PAVACENTER ==========*/
+/* =========== PAVACENTER (env-agnostic) ==========*/
 $(document).ready(function () {
-
-	if (window.location.href == "https://pavacenter.jhu.edu/programming/funding-opportunities/") {
-		var loadIframe = document.getElementById("iframe");
-		var customIframe = document.createElement("iframe");
-		customIframe.src = "https://airtable.com/embed/appIaZU0myonDpz7R/shrRtksc1hBDRcGoh?backgroundColor=transparent&viewControls=on";
-		customIframe.width = "1140";
-		customIframe.height = "533";
-		customIframe.frameBorder = "0";
-		customIframe.scrolling = "0";
-		customIframe.style.border = "none";
-		customIframe.style.background = "white";
-
-		loadIframe.appendChild(customIframe);
+	function pathIs(path){var c=window.location.pathname.replace(/\/+$/, '')||'/';var w=String(path||'').replace(/\/+$/, '')||'/';return c===w;}
+	if (window.location.host.indexOf('pavacenter.') !== -1 && pathIs('/programming/funding-opportunities')) {
+		var loadIframe = document.getElementById('iframe');
+		if (loadIframe && !loadIframe.dataset.jhuLoaded) {
+			loadIframe.dataset.jhuLoaded = '1';
+			var customIframe = document.createElement('iframe');
+			customIframe.src = 'https://airtable.com/embed/appIaZU0myonDpz7R/shrRtksc1hBDRcGoh?backgroundColor=transparent&viewControls=on';
+			customIframe.width = '1140';
+			customIframe.height = '533';
+			customIframe.style.border = 'none';
+			customIframe.style.background = 'white';
+			customIframe.title = 'Funding Opportunities';
+			loadIframe.appendChild(customIframe);
+		}
 	}
 
-	if (window.location.host == "pavacenter.jhu.edu") {
-		var loadHTML1 = document.querySelector(".footer-logo");
-		var loadHTML2 = document.querySelector("#locationInfo")
-		var customHTML1 = document.createElement("p");
-		var customHTML2 = document.createElement("p");
-		customHTML1.innerHTML = "<br><a href='https://www.givecampus.com/schools/JohnsHopkins/videos/pavalaperecenter' target='_blank'>Support the Pava Center</a>";
-		loadHTML1.appendChild(customHTML1);
-		customHTML2.innerHTML = "<br><a href='https://ventures.jhu.edu/' target='_blank'>Johns Hopkins Technology Ventures</a>";
-		loadHTML2.appendChild(customHTML2);
+	if (window.location.host.indexOf('pavacenter.') !== -1) {
+		var loadHTML1 = document.querySelector('.footer-logo');
+		var loadHTML2 = document.querySelector('#locationInfo');
+		if (loadHTML1 && !loadHTML1.dataset.jhuPavaLink) {
+			loadHTML1.dataset.jhuPavaLink = '1';
+			var customHTML1 = document.createElement('p');
+			customHTML1.innerHTML = "<br><a href='https://www.givecampus.com/schools/JohnsHopkins/videos/pavalaperecenter' target='_blank' rel='noopener noreferrer'>Support the Pava Center</a>";
+			loadHTML1.appendChild(customHTML1);
+		}
+		if (loadHTML2 && !loadHTML2.dataset.jhuPavaLink) {
+			loadHTML2.dataset.jhuPavaLink = '1';
+			var customHTML2 = document.createElement('p');
+			customHTML2.innerHTML = "<br><a href='https://ventures.jhu.edu/' target='_blank' rel='noopener noreferrer'>Johns Hopkins Technology Ventures</a>";
+			loadHTML2.appendChild(customHTML2);
+		}
 	}
 });
-/* =========== REGISTRAR ==========*/
-if (window.location.host == "registrar.jhu.edu") {
+/* =========== REGISTRAR (env-agnostic) ==========*/
+if (window.location.host.indexOf('registrar.') !== -1) {
+	// Legacy display workaround kept scoped to registrar only.
 	$('body').css('display', 'contents');
 }
-if (window.location.href == "https://registrar.jhu.edu/" || window.location.href == "https://registrar.jhu.edu/contact/" || window.location.href == "https://registrar.jhu.edu/ferpa-compliance/" || window.location.href == "https://registrar.jhu.edu/ferpa-compliance/what-is-ferpa/" || window.location.href == "https://registrar.jhu.edu/ferpa-compliance/ferpa-requests/" || window.location.href == "https://registrar.jhu.edu/ferpa-compliance/ferpa-requests/amend-education-records/" || window.location.href == "https://registrar.jhu.edu/ferpa-compliance/ferpa-requests/inspect-and-review-education-records/" || window.location.href == "https://registrar.jhu.edu/ferpa-compliance/ferpa-requests/student-information-release-authorization/" || window.location.href == "https://registrar.jhu.edu/academic-records/diplomas/" || window.location.href == "https://registrar.jhu.edu/academic-records/diplomas/credential-validation/" || window.location.href == "https://registrar.jhu.edu/academic-records/diplomas/diploma-faq/" || window.location.href == "https://registrar.jhu.edu/academic-records/diplomas/replacement-diplomas/" || window.location.href == "https://registrar.jhu.edu/academic-records/incomplete-grades/" || window.location.href == "https://registrar.jhu.edu/academic-records/incomplete-grades/incomplete-grade-contract-instructions/" || window.location.href == "https://registrar.jhu.edu/academic-records/personal-information/" || window.location.href == "https://registrar.jhu.edu/academic-records/transcripts/" || window.location.href == "https://registrar.jhu.edu/academic-records/transcripts/transcript-faq/" || window.location.href == "https://registrar.jhu.edu/policies/interdivisional-registration/" || window.location.href == "https://registrar.jhu.edu/academic-calendar/" || window.location.href == "https://registrar.jhu.edu/academic-calendar/divisional-academic-calendars/") {
-	$('head').append('<script type="text/javascript" src="https://ai.ocelotbot.com/embed/standard/6deec065-b6dd-4eea-9491-171f325c818a"></script>');
-
-}
-if (window.location.href == "https://registrar.jhu.edu/academic-calendar/calendar-archives/") {
+(function(){
+	function pathIs(path){var c=window.location.pathname.replace(/\/+$/, '')||'/';var w=String(path||'').replace(/\/+$/, '')||'/';return c===w;}
+	var isRegistrar = window.location.host.indexOf('registrar.') !== -1;
+	if (!isRegistrar) return;
+	var ocelotPaths = ['/', '/contact', '/ferpa-compliance', '/ferpa-compliance/what-is-ferpa', '/ferpa-compliance/ferpa-requests', '/ferpa-compliance/ferpa-requests/amend-education-records', '/ferpa-compliance/ferpa-requests/inspect-and-review-education-records', '/ferpa-compliance/ferpa-requests/student-information-release-authorization', '/academic-records/diplomas', '/academic-records/diplomas/credential-validation', '/academic-records/diplomas/diploma-faq', '/academic-records/diplomas/replacement-diplomas', '/academic-records/incomplete-grades', '/academic-records/incomplete-grades/incomplete-grade-contract-instructions', '/academic-records/personal-information', '/academic-records/transcripts', '/academic-records/transcripts/transcript-faq', '/policies/interdivisional-registration', '/academic-calendar', '/academic-calendar/divisional-academic-calendars'];
+	if (ocelotPaths.some(function(p){return pathIs(p);}) && !window.__jhuOcelotLoaded) {
+		window.__jhuOcelotLoaded = true;
+		$('head').append('<script type="text/javascript" src="https://ai.ocelotbot.com/embed/standard/6deec065-b6dd-4eea-9491-171f325c818a"><\/script>');
+	}
+})();
+if (window.location.host.indexOf('registrar.') !== -1 && (window.location.pathname.replace(/\/+$/, '') || '/') === '/academic-calendar/calendar-archives') {
 	jQuery(document).ready(function ($) {
 		$('.tablepress').addClass('calendar-wrap academic-calendar');
 		$('.academic-calendar td:nth-child(2)').nextAll().hide();
 		$('.academic-calendar th:nth-child(2)').nextAll().hide();
-	})
+	});
 }
-if (window.location.href == "https://registrar.jhu.edu/academic-calendar/" || window.location.href == "https://registrar.sites.jhu.edu/academic-calendar/") {
+if (window.location.host.indexOf('registrar.') !== -1 && (window.location.pathname.replace(/\/+$/, '') || '/') === '/academic-calendar') {
 	jQuery(document).ready(function ($) {
 		var tableId = (typeof academicCalendarSettings !== 'undefined' && academicCalendarSettings.tableId) ? academicCalendarSettings.tableId : 'tablepress-44';
 		$('.tablepress th.column-3').append('<select class="form-control w-auto w-md-100 text-nowrap"><option selected disabled>Select a School</option><option value="column-4">Advanced International Studies</option><option value="column-5">Arts &amp; Sciences</option><option value="column-6">Business</option><option value="column-7">Education</option><option value="column-8">Engineering**</option><option value="column-9">Medicine: MD Programs</option><option value="column-10">Medicine: Graduate &amp; PhD**</option><option value="column-11">Nursing</option><option value="column-12">Peabody</option><option value="column-13">Public Health</option></select>');
-		var link = document.createElement('link');
-		link.id = 'id2';
-		link.rel = 'stylesheet';
-		link.href = 'https://registrar.jhu.edu/wp-content/themes/Johns-Hopkins-University/assets/css/registrar-styles.css';
-		document.head.appendChild(link);
+		// Registrar calendar CSS should be enqueued by PHP when available; avoid hardcoded prod URLs.
 		$('.tablepress').addClass('calendar-wrap academic-calendar');
 		$('table').nextAll('table').hide();
 		var defaultTable = $('#yearSelect').val();
@@ -200,7 +218,8 @@ if (window.location.href == "https://registrar.jhu.edu/academic-calendar/" || wi
 
 /* =========== OIE ==========*/
 $(document).ready(function () {
-	if (window.location.href == "https://oie.jhu.edu/policies-and-laws/sexual-misconduct-policy-and-procedures-smpp") {
+	function pathIs(path){var c=window.location.pathname.replace(/\/+$/, '')||'/';var w=String(path||'').replace(/\/+$/, '')||'/';return c===w;}
+	if (window.location.host.indexOf('oie.') !== -1 && pathIs('/policies-and-laws/sexual-misconduct-policy-and-procedures-smpp')) {
 		const customAnchor1 = document.querySelector('[href="#Sexual-Misconduct"]');
 		const customAnchor2 = document.querySelector('[href="#Retaliation"]');
 		const customAnchor3 = document.querySelector('[href="#Formal-Complaint-Definition"]');

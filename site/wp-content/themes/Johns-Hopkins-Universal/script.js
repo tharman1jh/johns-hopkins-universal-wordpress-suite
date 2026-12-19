@@ -185,20 +185,21 @@ jQuery(document).ready(function($) {
 		  }
         $("html, body").animate({ scrollTop: $('#Appendix-G-Section-I').offset().top }, 1000);
     });
-	if(window.location.href=="https://hopkinshounds.jhu.edu/sample-page/")
-{
-   var loadIframe = document.getElementById("iframe");
-   var customIframe = document.createElement("iframe");
-   customIframe.src = "https://jhu.campusgroups.com/events?group_ids=66567";
-   customIframe.width = "1140";
-   customIframe.height = "800";
-   customIframe.frameBorder ="0";
-   customIframe.scrolling = "0";
-   customIframe.style.border= "none";
-   customIframe.style.background = "white";
-               
-    loadIframe.appendChild(customIframe);
-}
+	// Legacy sample-page embed (env-agnostic host/path guard).
+	if (window.location.host.indexOf('hopkinshounds.') !== -1 && ((window.location.pathname.replace(/\/+$/, '') || '/') === '/sample-page')) {
+		var loadIframe = document.getElementById("iframe");
+		if (loadIframe && !loadIframe.dataset.jhuLoaded) {
+			loadIframe.dataset.jhuLoaded = '1';
+			var customIframe = document.createElement("iframe");
+			customIframe.src = "https://jhu.campusgroups.com/events?group_ids=66567";
+			customIframe.width = "1140";
+			customIframe.height = "800";
+			customIframe.style.border = "none";
+			customIframe.style.background = "white";
+			customIframe.title = "Events";
+			loadIframe.appendChild(customIframe);
+		}
+	}
 
 });
 

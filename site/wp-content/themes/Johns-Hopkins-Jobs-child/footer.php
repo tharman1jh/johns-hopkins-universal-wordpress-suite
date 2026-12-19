@@ -41,18 +41,12 @@
 
 			<div id="footerLinks" class="footer-nav col-lg">
 
-				<a href="/clery-notice-of-availability/">Clery Notice</a>
-				<a href="/equal-employment-opportunity-eeo-notice/">EEO Notice</a>
-				<a href="https://sustainability.jhu.edu/engage/" target="_blank">Sustainability</a>
-				<a href="/frequently-asked-questions-staff-jobs/">FAQs</a>
+				<a href="<?php echo esc_url( home_url( '/clery-notice-of-availability/' ) ); ?>">Clery Notice</a>
+				<a href="<?php echo esc_url( home_url( '/equal-employment-opportunity-eeo-notice/' ) ); ?>">EEO Notice</a>
+				<a href="https://sustainability.jhu.edu/engage/" target="_blank" rel="noopener noreferrer">Sustainability</a>
+				<a href="<?php echo esc_url( home_url( '/frequently-asked-questions-staff-jobs/' ) ); ?>">FAQs</a>
 
 			</div>
-
-
-			<!-- <div id="footerLinks" class="col-lg">
-				<a href="https://jobs.testsites.jhu.edu/clery-notice-of-availability/" target="_blank">Clery
-					Notice</a>
-			</div> -->
 
 			<?php
 			if (get_field('twitter_url', $siteProfilePage) || get_field('facebook_url', $siteProfilePage) || get_field('linked_in_url', $siteProfilePage)): ?>
@@ -111,7 +105,7 @@
 	</div>
 </div>
 
-<script type="text/javascript" src="<?php bloginfo('stylesheet_directory'); ?>/assets/js/custom-scripts.js"></script>
+<?php // custom-scripts.js is enqueued/localized by the parent theme (customJHjs). ?>
 <script type="text/javascript" language="javascript">
 	// Open the full screen search box
 	function openSearch() {
@@ -136,12 +130,20 @@
 	});
 
 </script>
-<!--<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>-->
-<script src="https://code.jquery.com/ui/1.11.4/jquery-ui.js"
-	integrity="sha256-DI6NdAhhFRnO2k51mumYeDShet3I8AKCQf/tf7ARNhI=" crossorigin="anonymous"></script>
-<!--		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"></script>-->
-<script type="text/javascript" src="<?php bloginfo('template_url'); ?>/assets/js/jquery.maskedinput.min.js"></script>
-<script type="text/javascript" src="<?php bloginfo('template_url'); ?>/assets/js/client.js"></script>
+<?php
+// Keep legacy dependencies only when this child theme actually provides them.
+// (Avoid hardcoded CDN script loads and duplicate jQuery/Bootstrap.)
+$jobs_child_dir = get_stylesheet_directory();
+$jobs_child_uri = get_stylesheet_directory_uri();
+$jobs_parent_uri = get_template_directory_uri();
+$masked_input = $jobs_child_dir . '/assets/js/jquery.maskedinput.min.js';
+$client_js     = $jobs_child_dir . '/assets/js/client.js';
+if ( file_exists( $masked_input ) ) : ?>
+	<script type="text/javascript" src="<?php echo esc_url( $jobs_child_uri . '/assets/js/jquery.maskedinput.min.js' ); ?>"></script>
+<?php endif; ?>
+<?php if ( file_exists( $client_js ) ) : ?>
+	<script type="text/javascript" src="<?php echo esc_url( $jobs_child_uri . '/assets/js/client.js' ); ?>"></script>
+<?php endif; ?>
 </body>
 
 </html>

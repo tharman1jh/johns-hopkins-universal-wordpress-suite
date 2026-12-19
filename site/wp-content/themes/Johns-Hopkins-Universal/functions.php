@@ -453,7 +453,7 @@ function load_js()
 	$jhu_env['isRegistrar'] = function_exists( 'jhu_host_matches' ) ? jhu_host_matches( 'registrar' ) : ( strpos( site_url(), 'registrar' ) !== false );
 	wp_localize_script( 'customJHjs', 'JHU_ENV', $jhu_env );
 
-	// Registrar academic calendar settings (ported; env-agnostic host match).
+	// Registrar academic calendar settings/assets (ported; env-agnostic host match).
 	// Table/feature IDs differ by environment (test/prod have separate DBs), so
 	// read per-site option first, then allow env/constant override.
 	if ( ! empty( $jhu_env['isRegistrar'] ) ) {
@@ -474,6 +474,21 @@ function load_js()
 			$table_id = 'tablepress-44';
 		}
 		wp_localize_script( 'customJHjs', 'academicCalendarSettings', array( 'tableId' => sanitize_text_field( $table_id ) ) );
+
+		// Load registrar calendar CSS only on registrar calendar pages when present.
+		$is_registrar_calendar = is_page( 'academic-calendar' ) || is_page( 'calendar-archives' );
+		if ( $is_registrar_calendar ) {
+			$registrar_css_rel = '/assets/css/registrar-styles.css';
+			$registrar_css_path = get_stylesheet_directory() . $registrar_css_rel;
+			$registrar_css_uri  = get_stylesheet_directory_uri() . $registrar_css_rel;
+			if ( ! file_exists( $registrar_css_path ) ) {
+				$registrar_css_path = get_template_directory() . $registrar_css_rel;
+				$registrar_css_uri  = get_template_directory_uri() . $registrar_css_rel;
+			}
+			if ( file_exists( $registrar_css_path ) ) {
+				wp_enqueue_style( 'jhu-registrar-calendar', $registrar_css_uri, array(), filemtime( $registrar_css_path ) );
+			}
+		}
 	}
 	wp_enqueue_script('customJHjs');
 	wp_register_script('errigal-menu', get_template_directory_uri().'/assets/js/menu.min.js', array('jquery'), 1, true);
