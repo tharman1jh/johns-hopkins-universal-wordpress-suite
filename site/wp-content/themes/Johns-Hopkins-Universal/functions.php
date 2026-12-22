@@ -105,6 +105,9 @@ require_once get_template_directory() . '/includes/acf-field-groups.php';
 /* ========== Front-page helpers ========== */
 require_once get_template_directory() . '/includes/front-page.php';
 
+/* ========== Team helpers ========== */
+require_once get_template_directory() . '/includes/team.php';
+
 /* ========== Editor setup ========== */
 require_once get_template_directory() . '/includes/editor.php';
 
