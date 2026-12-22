@@ -1,92 +1,12 @@
-<?php
+﻿<?php
 /**
- * The template for displaying aarchive pages
- *
- * This is the template that displays all pages by default.
- * Please note that this is the WordPress construct of pages
- * and that other 'pages' on your WordPress site will use a
- * different template.
+ * Post Tiles 3 archive template.
  *
  * Template Name: List Section Three Archive Page Template
  * @package Johns Hopkins University
  */
 get_header();
-?>
-<main role="main" id="main" tabindex="-1">
-	<div class="secondary-jumbotron">
-		<div class="container-fluid">
-			<img src="<?php bloginfo('template_url'); ?>/assets/img/small_banner@2x.png" alt="<?php the_title(); ?> Site Banner" />
-			<div class="jumbotron-overlay">
-				<div class="inner-wrap">
-					<?php 
-			$postTilesSettingsPage = get_page_by_path( 'post-tiles-settings', '', 'page' );
-			if( get_field('post_tiles_3_title', $postTilesSettingsPage)): ?>
-			<h1><?php the_field('post_tiles_3_title', $postTilesSettingsPage); ?></h1>
-			<?php else :?>
-			<h1>Post Tiles 3</h1>
-					<?php endif; ?>
-				</div>
-			</div>
-		</div>
-	</div>
-	<nav class="container" aria-label="Breadcrumb">
-		<div class="breadcrumb">
-			<?php get_breadcrumb(); ?>
-		</div>
-	</nav>
-	
-	<section id="mainContent" class="container pt-2">	
-		<div class="narrow-width">
-		<p><?php 
-			$mypost = get_page_by_path( 'post-tiles-settings', '', 'page' );
-			 the_field('post_tiles_3_summary', $mypost->ID);?></p>
-		<div class="hr"></div>
-		<?php
-			if(get_field('post_tile_3_sorting', $postTilesSettingsPage) == 1){
-				$list3_query_args = array(
-				'post_type' => 'post-tiles-3',
-				'posts_per_page' => 200,
-				'orderby' => 'menu_order',
-				'page-attributes' => 'true',
-				'order' => 'ASC'
-			);
-				$list3_query = new WP_Query( $list3_query_args);
-					}
-			else{
-				$list3_query_args = array(
-				'post_type' => 'post-tiles-3',
-				'posts_per_page' => 200,
-				'orderby' => 'date',
-				'order' => 'DESC'
-			);
-				$list3_query = new WP_Query( $list3_query_args);
-			}
-
-			if ( $list3_query->have_posts() ) : ?>
-
-			<!-- begin loop -->
-			<?php while ( $list3_query->have_posts() ) : $list3_query->the_post(); ?>
-				<article class="initiative">
-					<div class="article-text">
-						<div class="article-img">
-							<?php if( get_field('story_image') ): ?>
-    						<a href="<?php the_permalink() ?>"><img src="<?php the_field('story_image'); ?>" alt="<?php the_title();?> Featured Image" /></a>
-						<?php else :?>
-							<?php endif; ?>
-						</div>
-						<p class="article-title"><a href="<?php the_permalink() ?>"><?php the_title(); ?></a></p>
-						<p><?php the_field('story_summary'); ?></p>
-					</div>
-				</article>
-			<?php endwhile; ?>
-			<?php else: ?>
-				<article class="col-lg-3 text-center">
-						<p>No initiatives to mention.</p>
-				</article>
-			<?php endif; ?>
-			<?php wp_reset_postdata();?>
-		</div>
-	</section>
-</main>
-<?php
+if ( function_exists( "jhu_uwpt_render_post_tiles_archive" ) ) {
+	jhu_uwpt_render_post_tiles_archive( 3 );
+}
 get_footer();

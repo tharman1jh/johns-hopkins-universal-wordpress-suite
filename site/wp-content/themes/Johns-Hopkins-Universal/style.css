@@ -1550,10 +1550,7 @@ a.btn-primary:not([href]){
 	margin-bottom: 90px;
 	position: relative;
 }
-.bio-lg{
-	text-align: left;
-	margin-bottom: 90px;
-}
+
 .team .wp-block-post-template{
 	display: flex;
 }
@@ -2401,9 +2398,6 @@ background-color: #000;
 		padding: 8px 12px !important;
 		font-size: 0.775em !important;
 	}
-	.navbar-brand .title {
-		width: 302px !important;
-	}
 	section {
 		flex: 1 0 auto;
 		padding: 1em 0;
@@ -2729,11 +2723,7 @@ background-color: #000;
   content: '';
 	z-index: 1;
 }
-	.custom-info-box-container{
-	position: relative;
-	width: 100%;
-	    padding: 0 !important;
-}
+	
 .custom-info-box-container::before{
 	content: '';
 	border: solid 1px #005a9e;
@@ -2760,11 +2750,7 @@ background-color: #000;
     align-items: center;
     margin: 0;
 }
-.custom-info-box-container .feature-icon{
-	width: 60px;
-	height: 60px;
-	
-}
+
 .custom-info-box-container .txt-container{
 	    width: 100%;
     font-family: "noto-sans", sans-serif;
@@ -2774,18 +2760,8 @@ background-color: #000;
     margin: 0 !important;
     padding: 0 !important;
 }
-.custom-info-box-container .txt-container h3{
-	font-family: "noto-sans", sans-serif;
-	font-weight: bold;
-	color: #002D72;
-	font-size: 24px;
-	margin: 0.3em 0;
-	padding: 0;
-}
-.custom-info-box-container .txt-container p{
-	padding: 0;
-	margin: 0.3em 0;
-}
+
+
 }
 @media only screen and (max-width: 480px) {
 /*320px — 480px: Mobile devices*/

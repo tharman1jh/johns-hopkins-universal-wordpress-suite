@@ -108,6 +108,9 @@ require_once get_template_directory() . '/includes/front-page.php';
 /* ========== Team helpers ========== */
 require_once get_template_directory() . '/includes/team.php';
 
+/* ========== Post Tiles archive helpers ========== */
+require_once get_template_directory() . '/includes/post-tiles.php';
+
 /* ========== Editor setup ========== */
 require_once get_template_directory() . '/includes/editor.php';
 
