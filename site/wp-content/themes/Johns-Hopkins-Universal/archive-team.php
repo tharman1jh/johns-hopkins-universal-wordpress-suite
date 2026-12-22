@@ -51,15 +51,17 @@ $getTeamStatus = get_field('team_member_sorting', $getTeamSettings);
 				'posts_per_page' => 200,
 				'order' => 'DESC'
 			);
-				function customCompare( $a, $b ) {
-					$teamMemberName = post_title;
-					$a_last = end(explode(",", $a->post_title));
-					$b_last = end(explode(',', $b->post_title));
-					return strcasecmp( $a_last, $b_last );
-					}
-
-					usort( $team_query->posts, 'customCompare' );
 				$team_query = new WP_Query( $team_query_args);
+				if ( ! function_exists( 'customCompare' ) ) {
+					function customCompare( $a, $b ) {
+						$a_last = end( explode( ',', $a->post_title ) );
+						$b_last = end( explode( ',', $b->post_title ) );
+						return strcasecmp( $a_last, $b_last );
+					}
+				}
+				if ( $team_query instanceof WP_Query && is_array( $team_query->posts ) ) {
+					usort( $team_query->posts, 'customCompare' );
+				}
 				// sort function
 //			function wpd_last_name_sort( $a, $b ) {
 //				$a_last = end(explode(' ', $a->post_title));
@@ -73,8 +75,10 @@ $getTeamStatus = get_field('team_member_sorting', $getTeamSettings);
 			}
 			
 			// set post object to first post in sorted list
-			$team_query->post = $team_query->posts[0];
-			if ( $team_query->have_posts() ) : ?>
+			if ( isset( $team_query ) && $team_query instanceof WP_Query && ! empty( $team_query->posts ) ) {
+				$team_query->post = $team_query->posts[0];
+			}
+			if ( isset( $team_query ) && $team_query->have_posts() ) : ?>
 			
 			<!-- begin loop -->
 			<?php while ( $team_query->have_posts() ) : $team_query->the_post(); ?>

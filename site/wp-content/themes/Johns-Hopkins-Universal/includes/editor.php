@@ -148,7 +148,8 @@ add_filter( 'block_type_metadata', 'jhu_block_metadata_hide_advanced' );
  */
 if ( ! function_exists( 'jhu_block_editor_assets' ) ) {
 function jhu_block_editor_assets() {
-	wp_register_script( 'jhu-block-editor-assets', false, array(), JHU_UWPT_VERSION, true );
+	$ver = defined( 'JHU_UWPT_VERSION' ) ? JHU_UWPT_VERSION : ( function_exists( 'wp_get_theme' ) ? (string) wp_get_theme()->get( 'Version' ) : false );
+	wp_register_script( 'jhu-block-editor-assets', false, array(), $ver, true );
 	wp_localize_script( 'jhu-block-editor-assets', 'jhuBlockEditor', array(
 		'imagePlaceholder' => get_template_directory_uri() . '/assets/img/block-image-placeholder.png',
 	) );
