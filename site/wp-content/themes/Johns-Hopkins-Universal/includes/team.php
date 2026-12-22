@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Team query helpers (shared by team archive/page templates).
  *

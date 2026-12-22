@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Post Tiles 2 archive template.
  *

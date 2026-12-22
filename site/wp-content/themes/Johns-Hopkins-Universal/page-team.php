@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Team page template.
  *
