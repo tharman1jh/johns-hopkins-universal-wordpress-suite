@@ -97,6 +97,14 @@ body {
 	z-index: 9999;
 	background: #fff;
 }
+.admin-bar .sticky-header {
+	top: var(--wp-admin--admin-bar--height, 32px);
+}
+@media screen and (max-width: 782px) {
+	.admin-bar .sticky-header {
+		top: var(--wp-admin--admin-bar--height, 46px);
+	}
+}
 
 header {
 	position: relative;
@@ -3620,9 +3628,6 @@ div.gs-fileFormat {
 
 body,
 .overlay {
-	animation: fadeInAnimation ease 0.3s;
-	animation-iteration-count: 1;
-	animation-fill-mode: forwards;
 }
 
 /* Color Schemes */
@@ -3940,7 +3945,7 @@ a.wp-block-file__button:hover {
 
 @keyframes fadeInAnimation {
 	0% {
-		opacity: 0;
+		opacity: 1;
 		transform: translateY(-5px);
 	}
 
@@ -3971,4 +3976,23 @@ a.wp-block-file__button:hover {
 body.annual-report-template footer,
 body.annual-report-template .sticky-header {
 	display: none;
+}
+
+/* JHU image box / feature box: square image mask (desktop max 550px) */
+.custom-image-box-container .img-container,
+.stories .img-container {
+  max-width: 550px;
+  aspect-ratio: 1 / 1;
+}
+.custom-image-box-container .img-container img,
+.stories .img-container img.img-fluid,
+.stories .img-container img.feature-image {
+  width: 100%;
+  height: 100%;
+  max-width: 550px;
+  max-height: 550px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }

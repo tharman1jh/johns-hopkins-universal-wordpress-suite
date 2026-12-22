@@ -96,6 +96,27 @@ function text_domain_register_required_plugins() {
 /* ========== Environment helpers (local/dev/test/prod) ========== */
 require_once get_template_directory() . '/includes/environment.php';
 
+/* ========== Custom post types (tiles, team, events) ========== */
+require_once get_template_directory() . '/includes/post-types.php';
+
+/* ========== ACF field group registrations ========== */
+require_once get_template_directory() . '/includes/acf-field-groups.php';
+
+/* ========== Front-page helpers ========== */
+require_once get_template_directory() . '/includes/front-page.php';
+
+/* ========== Editor setup ========== */
+require_once get_template_directory() . '/includes/editor.php';
+
+/* ========== Hopkins Admin Hub / settings menus (support-documented) ========== */
+if ( ! defined( 'JHU_UWPT_DIR' ) ) {
+	define( 'JHU_UWPT_DIR', get_template_directory() );
+}
+if ( ! defined( 'JHU_UWPT_URI' ) ) {
+	define( 'JHU_UWPT_URI', get_template_directory_uri() );
+}
+require_once get_template_directory() . '/includes/hopkins-uwpt-settings.php';
+
 /* ========== Silent install bundled plugins (one-time, on theme activation) ========== */
 function jhu_uwpt_silent_install_bundled_plugins()
 {
@@ -235,6 +256,7 @@ function jhu_uwpt_ensure_default_pages() {
         'Post Tiles Settings'  => array('template' => 'page-post-tiles-settings.php', 'status' => 'private'),
         'Display Settings'     => array('template' => 'page-display-settings.php',   'status' => 'private'),
         'Event Calendar'       => array('template' => 'page-event-calendar.php',     'status' => 'publish'),
+        'Team'                 => array('template' => 'page-team.php',               'status' => 'publish'),
     ) );
 
     $home_id = null;
@@ -377,7 +399,7 @@ function jhu_check_default_pages() {
         return;
     }
 
-    $titles = array('Home', 'Contact', 'Site Profile', 'Post Tiles Settings', 'Display Settings', 'Event Calendar');
+    $titles = array('Home', 'Contact', 'Site Profile', 'Post Tiles Settings', 'Display Settings', 'Event Calendar', 'Team');
 
     foreach ($titles as $title) {
         $live = get_posts(array(
@@ -405,502 +427,12 @@ function jj_filter_private_pages_from_menu ($items, $args) {
     return $items;
 }
 add_filter ('wp_nav_menu_objects', 'jj_filter_private_pages_from_menu', 10, 2);
-/* ═══════════════════════════════════════════════════════════════════════════
-   IV. ASSETS
-   Front-end styles, scripts, deferred loading, editor + admin styles
-   ═══════════════════════════════════════════════════════════════════════════ */
+/* ========== Assets ========== */
+require_once get_template_directory() . '/includes/assets.php';
 
-/* ========== Enqueue front-end stylesheets ========== */
-function load_stylesheets()
-{
-	wp_register_style('bootstrap', get_template_directory_uri().'/vendors/bootstrap/css/bootstrap.min.css', array(), false, 'all');
-	wp_enqueue_style('bootstrap');
-	
-	wp_register_style('style', get_stylesheet_directory_uri().'/style.css', array(), false, 'all');
-	wp_enqueue_style('style');
-	
-	if ( is_page_template('page-event-calendar.php') || get_post_type() === 'event-calendar' ) {
-		wp_register_style('calendar_style', get_template_directory_uri().'/evo-calendar/css/evo-calendar.css', array(), false, 'all');
-		wp_enqueue_style('calendar_style');
-	}
-}
-add_action('wp_enqueue_scripts', 'load_stylesheets');
+/* ========== Navigation ========== */
+require_once get_template_directory() . '/includes/navigation.php';
 
-/* ========== Enqueue front-end scripts ========== */
-function include_jquery()
-{
-	wp_deregister_script('bootstrapjs');
-	wp_enqueue_script('bootstrapjs', get_template_directory_uri() . '/vendors/bootstrap/js/bootstrap.min.js', array('jquery'), '5.3.2', true);
-	
-	wp_deregister_script('jquery');
-	wp_enqueue_script('jquery', 'https://code.jquery.com/jquery-3.7.1.min.js', array(), '3.7.1', true);
-}
-add_action('wp_enqueue_scripts', 'include_jquery');
-
-function load_js()
-{
-	wp_register_script('customjs', get_template_directory_uri().'/assets/js/script.js', array('jquery'), 1, true);
-	wp_enqueue_script('customjs');
-	wp_register_script('customJHjs', get_stylesheet_directory_uri().'/assets/js/custom-scripts.js', array('jquery'), 1, true);
-	$jhu_env = function_exists( 'jhu_get_environment_config' ) ? jhu_get_environment_config() : array(
-		'env' => ( defined( 'WP_ENVIRONMENT_TYPE' ) ? WP_ENVIRONMENT_TYPE : 'production' ),
-		'baseUrl' => home_url(),
-		'siteUrl' => home_url(),
-	);
-	$jhu_env['host'] = function_exists( 'jhu_get_request_host' ) ? jhu_get_request_host() : ( isset($_SERVER['HTTP_HOST']) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '' );
-	$jhu_env['themeUrl'] = get_template_directory_uri();
-	$jhu_env['stylesheetUrl'] = get_stylesheet_directory_uri();
-	$jhu_env['isRegistrar'] = function_exists( 'jhu_host_matches' ) ? jhu_host_matches( 'registrar' ) : ( strpos( site_url(), 'registrar' ) !== false );
-	wp_localize_script( 'customJHjs', 'JHU_ENV', $jhu_env );
-
-	// Registrar academic calendar settings/assets (ported; env-agnostic host match).
-	// Table/feature IDs differ by environment (test/prod have separate DBs), so
-	// read per-site option first, then allow env/constant override.
-	if ( ! empty( $jhu_env['isRegistrar'] ) ) {
-		$table_id = get_option( 'academic_calendar_table_id', '' );
-		$env_table_id = '';
-		if ( defined( 'JHU_ACADEMIC_CALENDAR_TABLE_ID' ) && JHU_ACADEMIC_CALENDAR_TABLE_ID ) {
-			$env_table_id = (string) JHU_ACADEMIC_CALENDAR_TABLE_ID;
-		} else {
-			$env_val = getenv( 'JHU_ACADEMIC_CALENDAR_TABLE_ID' );
-			if ( is_string( $env_val ) && $env_val !== '' ) {
-				$env_table_id = $env_val;
-			}
-		}
-		if ( $env_table_id !== '' ) {
-			$table_id = $env_table_id;
-		}
-		if ( ! is_string( $table_id ) || $table_id === '' ) {
-			$table_id = 'tablepress-44';
-		}
-		wp_localize_script( 'customJHjs', 'academicCalendarSettings', array( 'tableId' => sanitize_text_field( $table_id ) ) );
-
-		// Load registrar calendar CSS only on registrar calendar pages when present.
-		$is_registrar_calendar = is_page( 'academic-calendar' ) || is_page( 'calendar-archives' );
-		if ( $is_registrar_calendar ) {
-			$registrar_css_rel = '/assets/css/registrar-styles.css';
-			$registrar_css_path = get_stylesheet_directory() . $registrar_css_rel;
-			$registrar_css_uri  = get_stylesheet_directory_uri() . $registrar_css_rel;
-			if ( ! file_exists( $registrar_css_path ) ) {
-				$registrar_css_path = get_template_directory() . $registrar_css_rel;
-				$registrar_css_uri  = get_template_directory_uri() . $registrar_css_rel;
-			}
-			if ( file_exists( $registrar_css_path ) ) {
-				wp_enqueue_style( 'jhu-registrar-calendar', $registrar_css_uri, array(), filemtime( $registrar_css_path ) );
-			}
-		}
-	}
-	wp_enqueue_script('customJHjs');
-	wp_register_script('errigal-menu', get_template_directory_uri().'/assets/js/menu.min.js', array('jquery'), 1, true);
-	wp_enqueue_script('errigal-menu');
-	wp_register_script('errigal-mobile', get_template_directory_uri().'/assets/js/mobile.min.js', array('jquery'), 1, true);
-	wp_enqueue_script('errigal-mobile');
-	wp_register_script('navigation-js', get_template_directory_uri().'/assets/js/navigation.js', array('jquery'), 1, true);
-	wp_enqueue_script('navigation-js');
-	wp_register_script('accessible-menu-js', get_template_directory_uri().'/assets/js/accessible-dropdown-menu/accessible-menu.min.js', array('jquery'), 1, true);
-	wp_enqueue_script('accessible-menu-js');
-	
-	if ( is_page_template('page-event-calendar.php') || get_post_type() === 'event-calendar' ) {
-		wp_register_script('calendarjs', get_template_directory_uri().'/evo-calendar/js/evo-calendar.js', array('jquery'), 1, true);
-		wp_enqueue_script('calendarjs');
-	}
-}
-add_action('wp_enqueue_scripts', 'load_js');
-
-/* ========== Defer non-critical scripts via defer attribute ========== */
-add_filter('script_loader_tag', function($tag, $handle) {
-	$defer_scripts = array('navigation-js', 'calendarjs');
-	if (in_array($handle, $defer_scripts)) {
-		return str_replace(' src=', ' defer src=', $tag);
-	}
-	return $tag;
-}, 10, 2);
-
-/**
- * Registers every custom block from the build/blocks directory.
- *
- * Each block.json carries its own editorScript (file:index.js) plus the
- * attribute schema. register_block_type_from_metadata() wires up server-side
- * registration, editor-script enqueuing and asset dependencies automatically.
- */
-function custom_blocks(){
-	$blocks_directory = get_template_directory() . '/build/blocks';
-
-	if ( ! is_dir( $blocks_directory ) ) {
-		return;
-	}
-
-	foreach ( glob( $blocks_directory . '/*' ) as $block_directory ) {
-		if ( is_dir( $block_directory ) && file_exists( $block_directory . '/block.json' ) ) {
-			register_block_type_from_metadata( $block_directory );
-		}
-	}
-}
-add_action( 'init', 'custom_blocks' );
-
-/**
- * Legacy editor helper for the "ma-block-files" block.
- *
- * The registered block has no editor save() of its own; this render callback
- * is a graceful fallback that keeps any previously saved inner content
- * rendering on the front end instead of being silently dropped.
- *
- * @param array  $attributes Block attributes.
- * @param string $content    Saved inner content.
- * @return string
- */
-function cc_ma_block_files_render( $attributes, $content ) {
-	return $content;
-}
-
-function cc_gutenberg_register_files() {
-    // script file
-    wp_register_script(
-        'cc-block-script',
-        get_template_directory_uri() .'/assets/js/block-script.js', // adjust the path to the JS file
-        array( 'wp-blocks', 'wp-edit-post' )
-    );
-    // register block editor script
-    register_block_type( 'cc/ma-block-files', array(
-        'editor_script'   => 'cc-block-script',
-        'render_callback' => 'cc_ma_block_files_render'
-    ) );
-}
-add_action( 'init', 'cc_gutenberg_register_files' );
-function custom_admin_js() {
-    wp_enqueue_script(
-        'jhu-wp-admin-js',
-        get_bloginfo('template_directory') . '/assets/js/wp-admin.js',
-        array( 'jquery' ),
-        '1.0',
-        true
-    );
-}
-add_action('admin_enqueue_scripts', 'custom_admin_js');
-
-/**
- * Pass the block editor the per-field capability flags so the client-side
- * filter can hide the "Advanced" panel fields for JS-registered (custom) blocks,
- * which don't have block.json metadata and so bypass block_type_metadata.
- */
-function jhu_block_editor_advanced() {
-	if ( ! is_admin() ) {
-		return;
-	}
-	wp_enqueue_script(
-		'block-editor-advanced',
-		get_template_directory_uri() . '/assets/js/block-editor-advanced.js',
-		array( 'wp-hooks' ),
-		'1.0.0',
-		true
-	);
-	wp_localize_script(
-		'block-editor-advanced',
-		'jhuBlockEditorAdvanced',
-		array(
-			'canEditAdditionalCss'    => jhu_can_edit_additional_css(),
-			'canEditHtmlAnchor'        => jhu_can_edit_html_anchor(),
-			'canEditBlockCustomCss'    => jhu_can_edit_block_custom_css(),
-		)
-	);
-}
-add_action( 'enqueue_block_editor_assets', 'jhu_block_editor_advanced' );
-
-/**
- * The "Advanced" panel in the block inspector has three editable options that
- * can be exposed/hidden per role. Each is gated by its own block support, so we
- * resolve each against a dedicated capability:
- *
- *   - "Additional CSS Classes"  -> supports.customClassName  -> jhu_edit_additional_css
- *   - "HTML anchor"             -> supports.anchor           -> jhu_edit_html_anchor
- *   - "Additional CSS" (per-instance custom CSS, WP 7.0) -> supports.customCSS -> jhu_edit_block_custom_css
- *
- * Resolving the impersonated role's capability from the network main site (the
- * same context JH User Management uses to edit roles) keeps the panel aligned
- * with the toggles regardless of which site's role definition is in scope.
- */
-function jhu_role_capability( $cap ) {
-	if ( class_exists( 'JHMI_Impersonator' ) ) {
-		$user = wp_get_current_user();
-		if ( $user && ! empty( $user->ID ) && JHMI_Impersonator::instance()->is_active( $user->ID ) ) {
-			$slug = JHMI_Impersonator::instance()->get_session_role( $user->ID );
-			if ( 'administrator' === $slug ) {
-				// Admins can always edit these fields.
-				return true;
-			}
-			$switched = false;
-			if ( is_multisite() ) {
-				switch_to_blog( get_main_site_id() );
-				$switched = true;
-			}
-			$role = get_role( $slug );
-			$can  = ( $role && ! empty( $role->capabilities[ $cap ] ) );
-			if ( $switched ) {
-				restore_current_blog();
-			}
-			return $can;
-		}
-	}
-	return current_user_can( 'administrator' ) || current_user_can( $cap );
-}
-
-/**
- * Whether the user may edit the "Additional CSS classes" field on blocks.
- */
-function jhu_can_edit_additional_css() {
-	return jhu_role_capability( 'jhu_edit_additional_css' );
-}
-
-/**
- * Whether the user may edit the "HTML anchor" field on blocks.
- */
-function jhu_can_edit_html_anchor() {
-	return jhu_role_capability( 'jhu_edit_html_anchor' );
-}
-
-/**
- * Whether the user may edit the per-block "Additional CSS" (custom CSS) field.
- */
-function jhu_can_edit_block_custom_css() {
-	return jhu_role_capability( 'jhu_edit_block_custom_css' );
-}
-
-/**
- * Server-side belt-and-suspenders: strip the "Advanced" panel block supports
- * (Additional CSS classes / HTML anchor / Additional CSS) from every block with
- * block.json metadata (all core blocks) for users the role shouldn't expose
- * them to, while keeping the generated wp-block-* class.
- */
-function jhu_block_metadata_hide_advanced( $metadata ) {
-	if ( ! isset( $metadata['supports'] ) || ! is_array( $metadata['supports'] ) ) {
-		return $metadata;
-	}
-	if ( ! jhu_can_edit_additional_css() ) {
-		$metadata['supports']['customClassName'] = false;
-	}
-	if ( ! jhu_can_edit_html_anchor() ) {
-		$metadata['supports']['anchor'] = false;
-	}
-	// WP >= 6.5 exposes block-custom CSS via the `__experimentalCustomCSS`
-	// support; WP 7.0 renamed it to `customCSS`. Cover both spellings.
-	if ( ! jhu_can_edit_block_custom_css() ) {
-		$metadata['supports']['customCSS']                    = false;
-		$metadata['supports']['__experimentalCustomCSS']      = false;
-	}
-	return $metadata;
-}
-add_filter( 'block_type_metadata', 'jhu_block_metadata_hide_advanced' );
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   V. NAVIGATION
-   Menu locations, default menu creation, menu filters, breadcrumbs, a11y
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-/* ========== Register nav menu locations ========== */
-register_nav_menus(
-	array(
-		'top-menu' => __('Top Menu', 'theme'),
-		'footer-menu' => __('Footer Menu', 'theme'),
-	)
-);
-
-/**
- * Limit max menu depth in admin panel 
- */
-
-function limit_admin_menu_depth($hook)
-{
-    if ($hook != 'nav-menus.php') return;
-
-    wp_register_script('limit-admin-menu-depth', get_stylesheet_directory_uri() . '/assets/js/limit-admin-menu-depth.js', array(), '1.0.0', true);
-    wp_localize_script(
-        'limit-admin-menu-depth',
-        'myMenuDepths',
-        array(
-            'top-menu' => 1, // <-- Set your menu location and max depth here
-            'footer-menu' => 0 // <-- Add as many as you like
-        )
-    );
-    wp_enqueue_script('limit-admin-menu-depth');
-}
-add_action( 'admin_enqueue_scripts', 'limit_admin_menu_depth' );
-function wpb_custom_new_menu() {
-	register_nav_menu('top-menu',__( 'Top Menu' ));
-	$menuname = 'JHU Default Menu';
-	$jhumenulocation = 'top-menu';
-	// Does the menu exist already?
-	$menu_exists = wp_get_nav_menu_object( $menuname );
-
-	// If it doesn't exist, let's create it.
-	if( !$menu_exists){
-		$menu_id = wp_create_nav_menu($menuname);
-		// Set up default BuddyPress links and add them to the menu.
-		wp_update_nav_menu_item($menu_id, 0, array(
-			'menu-item-title' =>  __('Team'),
-			'menu-item-classes' => 'team',
-			'menu-item-url' => home_url( '/team/' ), 
-			'menu-item-status' => 'publish'));
-		// Grab the theme locations and assign our newly-created menu
-		// to the BuddyPress menu location.
-		if( !has_nav_menu( $jhumenulocation ) ){
-			$locations = get_theme_mod('nav_menu_locations');
-			$locations[$jhumenulocation] = $menu_id;
-			set_theme_mod( 'nav_menu_locations', $locations );
-		}
-	}
-}
-add_action( 'init', 'wpb_custom_new_menu' );
-add_filter('wp_nav_menu_objects', 'ad_filter_menu', 10, 2);
-
-function ad_filter_menu($sorted_menu_objects, $args) {
-
-    // check for the right menu to remove the menu item from
-    // here we check for theme location of 'secondary-menu'
-    // alternatively you can check for menu name ($args->menu == 'menu_name')
-    if ($args->theme_location != 'top-menu')  
-        return $sorted_menu_objects;
-    // remove the menu item that has a title of 'Uncategorized'
-    foreach ($sorted_menu_objects as $key => $menu_object) {
-        // can also check for $menu_object->url for example
-        // see all properties to test against:
-        // print_r($menu_object); die();
-        if ($menu_object->title == 'Contact') {
-            unset($sorted_menu_objects[$key]);
-            break;
-        }
-    }
-	// remove the menu item that has a title of 'Uncategorized'
-    foreach ($sorted_menu_objects as $key => $menu_object) {
-        // can also check for $menu_object->url for example
-        // see all properties to test against:
-        // print_r($menu_object); die();
-        if ($menu_object->title == 'Home') {
-            unset($sorted_menu_objects[$key]);
-            break;
-        }
-    }
-    return $sorted_menu_objects;
-}
-add_action( 'wp_create_nav_menu', 'PREFIX_nav_menu_auto_add_by_default' );
-
-function PREFIX_nav_menu_auto_add_by_default( $menu_id ) {
-    $options = (array) get_option( 'nav_menu_options' );
-    if ( ! isset( $options['auto_add'] ) ) {
-        $options['auto_add'] = array();
-    }
-    $options['auto_add'][] = $menu_id;
-    update_option( 'nav_menu_options', $options );
-}
-function get_breadcrumb() {
-    $showOnHome = 0; // 1 - show breadcrumbs on the homepage, 0 - don't show
-    $delimiter = '<span class="bread-sep">/</span>'; // delimiter between crumbs
-    $home = 'Home'; // text for the 'Home' link
-    $showCurrent = 1; // 1 - show current post/page title in breadcrumbs, 0 - don't show
-    $before = '<span class="current">'; // tag before the current crumb
-    $after = '</span>'; // tag after the current crumb
-
-    global $post;
-    $homeLink = get_bloginfo('url');
-    if (is_home() || is_front_page()) {
-        if ($showOnHome == 1) {
-            echo '<div id="crumbs" role="navigation" aria-label="breadcrumb"><a href="' . $homeLink . '">' . $home . '</a></div>';
-        }
-    } else {
-        echo '<div id="crumbs" role="navigation" aria-label="breadcrumb"><a href="' . $homeLink . '">' . $home . '</a> ' . $delimiter . ' ';
-        if (is_category()) {
-            $thisCat = get_category(get_query_var('cat'), false);
-            if ($thisCat->parent != 0) {
-                echo get_category_parents($thisCat->parent, true, ' ' . $delimiter . ' ');
-            }
-            echo $before . 'Archive by category "' . single_cat_title('', false) . '"' . $after;
-        } elseif (is_search()) {
-            echo $before . 'Search results for "' . get_search_query() . '"' . $after;
-        } elseif (is_day()) {
-            echo '<a href="' . get_year_link(get_the_time('Y')) . '">' . get_the_time('Y') . '</a> ' . $delimiter . ' ';
-            echo '<a href="' . get_month_link(get_the_time('Y'), get_the_time('m')) . '">' . get_the_time('F') . '</a> ' . $delimiter . ' ';
-            echo $before . get_the_time('d') . $after;
-        } elseif (is_month()) {
-            echo '<a href="' . get_year_link(get_the_time('Y')) . '">' . get_the_time('Y') . '</a> ' . $delimiter . ' ';
-            echo $before . get_the_time('F') . $after;
-        } elseif (is_year()) {
-            echo $before . get_the_time('Y') . $after;
-        } elseif (is_single() && !is_attachment()) {
-            if (get_post_type() != 'post') {
-                $post_type = get_post_type_object(get_post_type());
-                $slug = $post_type->rewrite;
-                echo '<a href="' . $homeLink . '/' . $slug['slug'] . '/">' . $post_type->labels->name . '</a>';
-                if ($showCurrent == 1) {
-                    echo ' ' . $delimiter . ' ' . $before . get_the_title() . $after;
-                }
-            } else {
-                $cat = get_the_category();
-                $cat = $cat[0];
-                $cats = get_category_parents($cat, true, ' ' . $delimiter . ' ');
-                if ($showCurrent == 0) {
-                    $cats = preg_replace("#^(.+)\s$delimiter\s$#", "$1", $cats);
-                }
-                echo $cats;
-                if ($showCurrent == 1) {
-                    echo $before . get_the_title() . $after;
-                }
-            }
-        } elseif (!is_single() && !is_page() && get_post_type() != 'post' && !is_404()) {
-            $post_type = get_post_type_object(get_post_type());
-            if ($post_type) {
-                echo $before . $post_type->labels->name . $after;
-            }
-        } elseif (is_attachment()) {
-            $parent = get_post($post->post_parent);
-            $cat = get_the_category($parent->ID);
-            $cat = $cat[0];
-            echo get_category_parents($cat, true, ' ' . $delimiter . ' ');
-            echo '<a href="' . get_permalink($parent) . '">' . $parent->post_title . '</a>';
-            if ($showCurrent == 1) {
-                echo ' ' . $delimiter . ' ' . $before . get_the_title() . $after;
-            }
-        } elseif (is_page() && !$post->post_parent) {
-            if ($showCurrent == 1) {
-                echo $before . get_the_title() . $after;
-            }
-        } elseif (is_page() && $post->post_parent) {
-            $parent_id  = $post->post_parent;
-            $breadcrumbs = array();
-            while ($parent_id) {
-                $page = get_page($parent_id);
-                $breadcrumbs[] = '<a href="' . get_permalink($page->ID) . '">' . get_the_title($page->ID) . '</a>';
-                $parent_id  = $page->post_parent;
-            }
-            $breadcrumbs = array_reverse($breadcrumbs);
-            for ($i = 0; $i < count($breadcrumbs); $i++) {
-                echo $breadcrumbs[$i];
-                if ($i != count($breadcrumbs)-1) {
-                    echo ' ' . $delimiter . ' ';
-                }
-            }
-            if ($showCurrent == 1) {
-                echo ' ' . $delimiter . ' ' . $before . get_the_title() . $after;
-            }
-        } elseif (is_tag()) {
-            echo $before . 'Posts tagged "' . single_tag_title('', false) . '"' . $after;
-        } elseif (is_author()) {
-            global $author;
-            $userdata = get_userdata($author);
-            echo $before . 'Articles posted by ' . $userdata->display_name . $after;
-        } elseif (is_404()) {
-            echo $before . 'Error 404' . $after;
-        }
-        if (get_query_var('paged')) {
-            if (is_category() || is_day() || is_month() || is_year() || is_search() || is_tag() || is_author()) {
-                echo ' (';
-            }
-            echo __('Page') . ' ' . get_query_var('paged');
-            if (is_category() || is_day() || is_month() || is_year() || is_search() || is_tag() || is_author()) {
-                echo ')';
-            }
-        }
-        echo '</div>';
-    }
-}
 /* ═══════════════════════════════════════════════════════════════════════════
    VI. THEME SUPPORT & MEDIA
    Custom logo, post thumbnails, SVG uploads, file type restrictions
@@ -919,6 +451,7 @@ function themename_custom_logo_setup() {
 
     add_theme_support( 'custom-logo', $defaults );
 }
+
 /* ========== Theme support & disable features ========== */
 add_post_type_support( 'page', 'excerpt' );
 add_theme_support( 'post-thumbnails' );

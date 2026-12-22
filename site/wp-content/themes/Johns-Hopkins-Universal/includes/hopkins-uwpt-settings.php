@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Hopkins Admin Hub Settings
  *
@@ -223,9 +223,7 @@ if ( ! function_exists( 'jhu_uwpt_settings_page_render' ) ) {
 		?>
 		<div class="shell" data-shell-build="7k">
 
-			<?php echo jhu_uwpt_shell_sidebar(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
-			<aside class="nav-panel" data-nav-panel aria-hidden="true"></aside>
 
 			<div class="main">
 				<header class="d-topbar">
@@ -764,8 +762,6 @@ if ( ! function_exists( 'jhu_uwpt_sites_render' ) ) {
 		$palette = jhu_uwpt_palette_items();
 		?>
 		<div class="shell" data-shell-build="7k">
-			<?php echo jhu_uwpt_shell_sidebar(); ?>
-			<aside class="nav-panel" data-nav-panel aria-hidden="true"></aside>
 
 			<div class="main">
 				<header class="d-topbar">
@@ -1011,8 +1007,6 @@ if ( ! function_exists( 'jhu_uwpt_network_users_render' ) ) {
 		$palette = jhu_uwpt_palette_items();
 		?>
 		<div class="shell" data-shell-build="7k">
-			<?php echo jhu_uwpt_shell_sidebar(); ?>
-			<aside class="nav-panel" data-nav-panel aria-hidden="true"></aside>
 
 			<div class="main">
 				<header class="d-topbar">
@@ -1314,8 +1308,6 @@ if ( ! function_exists( 'jhu_uwpt_themes_render' ) ) {
 		} );
 		?>
 		<div class="shell" data-shell-build="7k">
-			<?php echo jhu_uwpt_shell_sidebar(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			<aside class="nav-panel" data-nav-panel aria-hidden="true"></aside>
 			<div class="main">
 				<header class="d-topbar">
 					<div class="crumbs">
@@ -1574,7 +1566,6 @@ if ( ! function_exists( 'jhu_uwpt_admin_theme_head' ) ) {
 		// Set theme before any CSS paints, mirroring the Adminator template.
 		echo '<script>!function(){try{var t=localStorage.getItem("dash26-theme"),e=window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",t||(e?"dark":"light"))}catch(t){document.documentElement.setAttribute("data-theme","light")}}()</script>';
 	}
-	add_action( 'admin_head', 'jhu_uwpt_admin_theme_head', 1 );
 }
 
 if ( ! function_exists( 'jhu_uwpt_admin_body_class' ) ) {
@@ -1592,7 +1583,6 @@ if ( ! function_exists( 'jhu_uwpt_admin_body_class' ) ) {
 		}
 		return $classes;
 	}
-	add_filter( 'admin_body_class', 'jhu_uwpt_admin_body_class' );
 }
 
 if ( ! function_exists( 'jhu_uwpt_login_body_class' ) ) {
@@ -1602,7 +1592,6 @@ if ( ! function_exists( 'jhu_uwpt_login_body_class' ) ) {
 		}
 		return $classes;
 	}
-	add_filter( 'body_class', 'jhu_uwpt_login_body_class' );
 }
 
 if ( ! function_exists( 'jhu_uwpt_uwpt_asset_paths' ) ) {
@@ -1618,29 +1607,30 @@ if ( ! function_exists( 'jhu_uwpt_uwpt_asset_paths' ) ) {
 
 if ( ! function_exists( 'jhu_uwpt_admin_assets' ) ) {
 	function jhu_uwpt_admin_assets( $hook ) {
-		$paths = jhu_uwpt_uwpt_asset_paths();
-		$gver = file_exists( $paths['dir'] . '/admin-global.css' ) ? filemtime( $paths['dir'] . '/admin-global.css' ) : '1';
-		$gjs  = file_exists( $paths['dir'] . '/admin-global.js' ) ? filemtime( $paths['dir'] . '/admin-global.js' ) : '1';
-		$jsver = file_exists( $paths['dir'] . '/hub.js' ) ? filemtime( $paths['dir'] . '/hub.js' ) : '1';
-
-		wp_enqueue_style( 'jhu-uwpt-admin-global', $paths['uri'] . '/admin-global.css', array(), $gver );
-		wp_enqueue_script( 'jhu-uwpt-admin-global', $paths['uri'] . '/admin-global.js', array(), $gjs, true );
-
-		if ( jhu_uwpt_shell_active() ) {
-			$sver = file_exists( $paths['dir'] . '/shell.css' ) ? filemtime( $paths['dir'] . '/shell.css' ) : '1';
-			wp_enqueue_style( 'jhu-uwpt-shell', $paths['uri'] . '/shell.css', array( 'jhu-uwpt-admin-global' ), $sver );
-		}
-
-		wp_enqueue_script( 'jhu-uwpt-hub', $paths['uri'] . '/hub.js', array(), $jsver, true );
-
+		// Default WP admin experience: only add minimal readability/layout on hub settings pages.
 		if ( ! jhu_uwpt_is_hub_page() ) {
 			return;
 		}
-		$css_ver = file_exists( $paths['dir'] . '/style.css' ) ? filemtime( $paths['dir'] . '/style.css' ) : '1';
-
-		wp_enqueue_style( 'jhu-uwpt-admin', $paths['uri'] . '/style.css', array( 'jhu-uwpt-admin-global' ), $css_ver );
-
-		wp_localize_script( 'jhu-uwpt-hub', 'JHU_UWPT', array() );
+		add_action( 'admin_head', function() {
+			echo '<style id="jhu-hub-minimal">
+			/* Minimal readability/layout for hub settings pages (default WP admin chrome). */
+			#wpbody-content .shell{display:block !important;max-width:1200px;margin:20px 20px 40px 0;font-size:13px;line-height:1.5}
+			#wpbody-content .d-main{min-width:0 !important}
+			#wpbody-content .d-sidebar{display:none !important}
+			#wpbody-content .d-topbar{display:none !important}
+			.palette-backdrop,#wpbody-content .palette-backdrop{display:none !important}
+			#wpbody-content .shell svg,#wpbody-content .d-main svg{width:18px !important;height:18px !important;max-width:18px !important;max-height:18px !important;display:inline-block !important;vertical-align:middle !important}
+			#wpbody-content img{max-width:100%;height:auto}
+			#wpbody-content .grid{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:16px !important}
+			#wpbody-content .grid > *{grid-column:auto !important;max-width:none !important;width:auto !important;min-width:0 !important}
+			#wpbody-content .card{background:#fff;border:1px solid #dcdcde;padding:16px;margin-bottom:16px;border-radius:4px}
+			#wpbody-content .hub-title,#wpbody-content h1{font-size:23px;font-weight:400;margin:0 0 8px;padding:0;line-height:1.3}
+			#wpbody-content .hub-sub{margin:0 0 16px;color:#50575e}
+			#wpbody-content table{width:100%;border-collapse:collapse;background:#fff}
+			#wpbody-content th,#wpbody-content td{padding:8px;text-align:left;vertical-align:top;border-bottom:1px solid #f0f0f1}
+			@media (max-width: 782px){#wpbody-content .grid{grid-template-columns:1fr !important}}
+			</style>';
+		}, 100 );
 	}
 	add_action( 'admin_enqueue_scripts', 'jhu_uwpt_admin_assets' );
 	add_action( 'network_admin_enqueue_scripts', 'jhu_uwpt_admin_assets' );
@@ -1664,14 +1654,12 @@ if ( ! function_exists( 'jhu_uwpt_admin_bar_toggle' ) ) {
 			),
 		) );
 	}
-	add_action( 'admin_bar_menu', 'jhu_uwpt_admin_bar_toggle', 999 );
 }
 
 if ( ! function_exists( 'jhu_uwpt_login_head' ) ) {
 	function jhu_uwpt_login_head() {
 		echo '<script>!function(){try{var t=localStorage.getItem("dash26-theme"),e=window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",t||(e?"dark":"light"))}catch(t){document.documentElement.setAttribute("data-theme","light")}}()</script>';
 	}
-	add_action( 'login_head', 'jhu_uwpt_login_head', 1 );
 }
 
 if ( ! function_exists( 'jhu_uwpt_login_assets' ) ) {
@@ -1682,7 +1670,6 @@ if ( ! function_exists( 'jhu_uwpt_login_assets' ) ) {
 		wp_enqueue_style( 'jhu-uwpt-admin-global', $paths['uri'] . '/admin-global.css', array(), $gver );
 		wp_enqueue_script( 'jhu-uwpt-admin-global', $paths['uri'] . '/admin-global.js', array(), $gjs, true );
 	}
-	add_action( 'login_enqueue_scripts', 'jhu_uwpt_login_assets' );
 }
 
 /* â”€â”€ Global Admin Shell â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
@@ -2208,12 +2195,9 @@ if ( ! function_exists( 'jhu_uwpt_shell_open' ) ) {
 			return;
 		}
 		echo '<div class="shell" data-shell-build="7k">';
-		echo jhu_uwpt_shell_sidebar(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		echo '<aside class="nav-panel" data-nav-panel aria-hidden="true"></aside>';
 		echo '<div class="main">';
 		echo jhu_uwpt_shell_topbar(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
-	add_action( 'in_admin_header', 'jhu_uwpt_shell_open' );
 }
 
 if ( ! function_exists( 'jhu_uwpt_shell_close' ) ) {
@@ -2224,7 +2208,6 @@ if ( ! function_exists( 'jhu_uwpt_shell_close' ) ) {
 		echo '</div>'; // .main
 		echo '</div>'; // .shell
 	}
-	add_action( 'in_admin_footer', 'jhu_uwpt_shell_close' );
 }
 
 if ( ! function_exists( 'jhu_uwpt_shell_overlays' ) ) {
@@ -2235,7 +2218,6 @@ if ( ! function_exists( 'jhu_uwpt_shell_overlays' ) ) {
 		echo jhu_uwpt_shell_palette(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '<div class="drawer-backdrop" data-drawer-backdrop aria-hidden="true"></div>';
 	}
-	add_action( 'admin_footer', 'jhu_uwpt_shell_overlays' );
 }
 
 /* â•â•â• VIII. HELPERS â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
@@ -2400,9 +2382,7 @@ if ( ! function_exists( 'jhu_uwpt_settings_render' ) ) {
 		?>
 		<div class="shell" data-shell-build="7k">
 
-			<?php echo jhu_uwpt_shell_sidebar(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 
-			<aside class="nav-panel" data-nav-panel aria-hidden="true"></aside>
 
 			<div class="main">
 				<header class="d-topbar">

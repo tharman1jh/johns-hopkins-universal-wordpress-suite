@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 /**
  * Environment helpers for the Johns Hopkins Universal theme suite.
  *

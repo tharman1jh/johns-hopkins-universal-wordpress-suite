@@ -214,11 +214,31 @@ if ( ! function_exists( 'jhu_uwpt_js_error_boundary' ) ) {
 				bar.appendChild(close);
 				document.body.appendChild(bar);
 			}
+			function isBenign(reason){
+				var name = reason && reason.name ? String(reason.name) : '';
+				var msg = '';
+				if (reason && typeof reason === 'object' && reason.message) msg = String(reason.message);
+				else if (typeof reason === 'string') msg = reason;
+				else if (reason) msg = String(reason);
+				// Ignore browser/extension/navigation/view-transition noise.
+				if (name === 'AbortError') return true;
+				if (/transition was skipped|message channel closed|The user aborted a request|ResizeObserver loop/i.test(msg)) return true;
+				return false;
+			}
 			window.onerror=function(msg,src,line){
-				showNotice(msg);
+				if (isBenign(msg)) return;
+				showNotice(String(msg || 'A script error occurred.'));
 			};
 			window.addEventListener('unhandledrejection',function(e){
-				showNotice('A background request failed.');
+				var reason = e && e.reason;
+				if (isBenign(reason)) return;
+				// Only surface actionable failures; avoid noisy generic banner for unknown async rejections.
+				var msg = (reason && reason.message) ? String(reason.message) : '';
+				if (/failed to fetch|networkerror|load failed/i.test(msg)) {
+					showNotice('A background request failed.');
+					return;
+				}
+				// Suppress unknown/unactionable rejections to prevent false-positive banners.
 			});
 		})();
 		</script>

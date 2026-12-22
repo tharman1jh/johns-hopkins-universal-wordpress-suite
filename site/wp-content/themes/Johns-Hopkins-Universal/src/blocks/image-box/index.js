@@ -47,15 +47,27 @@ function edit({ attributes, setAttributes }) {
 				<div className="col-lg img-container">
 					<MediaUpload
 						onSelect={onMediaSelected}
-						render={({ open }) => (
-							<img
-								width="200"
-								height="200"
-								src={imgUrl}
-								alt={title}
-								onClick={open}
-							/>
-						)}
+						allowedTypes={['image']}
+						value={imgUrl}
+						render={({ open }) => {
+							const placeholder = (window.jhuBlockEditor && window.jhuBlockEditor.imagePlaceholder) || '';
+							const src = (imgUrl && imgUrl.indexOf('upload-image.png') === -1) ? imgUrl : placeholder;
+							return (
+								<>
+									<img
+										width="200"
+										height="200"
+										src={src}
+										alt={title || 'Block Featured Image'}
+										onClick={open}
+										style={{ cursor: 'pointer' }}
+									/>
+									<Button className="styled-btn" onClick={open}>
+										{imgUrl && imgUrl.indexOf('upload-image.png') === -1 ? 'Replace Image' : 'Select Image'}
+									</Button>
+								</>
+							);
+						}}
 					/>
 				</div>
 			</div>

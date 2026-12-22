@@ -29,7 +29,7 @@
 		},
 		"imgUrl": {
 			"type": "string",
-			"default": "/wp-content/themes/Johns-Hopkins-University/assets/img/upload-image.png"
+			"default": ""
 		},
 		"link_txt": {
 			"type": "array",

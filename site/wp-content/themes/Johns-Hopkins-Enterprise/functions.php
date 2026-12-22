@@ -2616,3 +2616,18 @@ add_action('init', function () {
 	remove_post_type_support('event-calendar', 'editor');
 	remove_post_type_support('feature-tiles', 'editor');
 }, 99);
+
+
+/**
+ * Shared block editor data (placeholder assets, etc.).
+ */
+if ( ! function_exists( 'jhu_block_editor_assets' ) ) {
+function jhu_block_editor_assets() {
+	wp_register_script( 'jhu-block-editor-assets', false, array(), defined('JHU_UWPT_VERSION') ? JHU_UWPT_VERSION : '1.0.0', true );
+	wp_localize_script( 'jhu-block-editor-assets', 'jhuBlockEditor', array(
+		'imagePlaceholder' => get_template_directory_uri() . '/assets/img/block-image-placeholder.png',
+	) );
+	wp_enqueue_script( 'jhu-block-editor-assets' );
+}
+}
+add_action( 'enqueue_block_editor_assets', 'jhu_block_editor_assets' );

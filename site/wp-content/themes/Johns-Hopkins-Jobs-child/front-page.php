@@ -11,19 +11,19 @@
  * @package RAISE child
  */
 get_header();
-$postTilesSettingsPage = get_page_by_path('post-tiles-settings', '', 'page');
-$homePage = get_page_by_path('/home', '', 'page');
-$displaySettingsPage = get_page_by_path('display-settings', '', 'page');
+$postTilesSettingsPage = jhu_uwpt_get_page_id_by_slug( 'post-tiles-settings' );
+$homePage = jhu_uwpt_get_page_id_by_slug( 'home' );
+$displaySettingsPage = jhu_uwpt_get_page_id_by_slug( 'display-settings' );
 ?>
-<div class="jumbotron <?php if (get_field('homepage_banner_size', $displaySettingsPage)): ?><?php the_field('homepage_banner_size', $displaySettingsPage); else: ?><?php endif; ?>"
+<div class="jumbotron <?php if (get_field('homepage_banner_size', $displaySettingsPage)): ?><?php echo esc_attr( (string) get_field('homepage_banner_size', $displaySettingsPage) ); else: ?><?php endif; ?>"
 	role="banner" aria-label="Site Banner">
 	<div class="container-fluid">
 		<!--?php if( get_field('homepage_banner_image') == 1 ): ?-->
 		<?php if (get_field('banner_image', $displaySettingsPage)): ?>
-			<img src="<?php the_field('banner_image', $displaySettingsPage); ?>" alt="<?php the_title(); ?> Site Banner" />
+			<img src="<?php echo esc_url( (string) get_field('banner_image', $displaySettingsPage) ); ?>" alt="<?php the_title(); ?> Site Banner" />
 			<div class="jumbotron-overlay"></div>
 		<?php else: ?>
-			<img src="<?php bloginfo('template_directory'); ?>/assets/img/Banner_02.png"
+			<img src="<?php echo esc_url( get_theme_root_uri() . '/Johns-Hopkins-Medicine-child/assets/img/Banner_02.png' ); ?>"
 				alt="<?php the_title(); ?> Site Banner" />
 		<?php endif; ?>
 		<div class="jumbotron-overlay-wrap">
@@ -52,11 +52,11 @@ $displaySettingsPage = get_page_by_path('display-settings', '', 'page');
 				<?php if (get_field('call_to_action_location', $displaySettingsPage) == 'banner' && get_field('homepage_banner_size', $displaySettingsPage) == 'large'): ?>
 					<div class="cta-wrap">
 						<?php if (get_field('call_to_action_pre-text', $displaySettingsPage)): ?>
-							<p class="cta-text"><?php echo get_field('call_to_action_pre-text', $displaySettingsPage) ?></p>
+							<p class="cta-text"><?php echo esc_html( (string) get_field('call_to_action_pre-text', $displaySettingsPage) ); ?></p>
 						<?php else: ?>
 						<?php endif ?>
 						<a class="btn btn-primary cta-button" <?php if (get_field('external_button_url', $displaySettingsPage) == 1): ?>target="_blank" <?php else: ?><?php endif ?>
-							href="<?php echo get_field('call_to_action_button_url', $displaySettingsPage) ?>"><?php echo get_field('call_to_action_button_text', $displaySettingsPage) ?></a>
+							href="<?php echo esc_url( (string) get_field('call_to_action_button_url', $displaySettingsPage) ); ?>"><?php echo esc_html( (string) get_field('call_to_action_button_text', $displaySettingsPage) ); ?></a>
 					</div>
 				<?php else: ?>
 				<?php endif ?>

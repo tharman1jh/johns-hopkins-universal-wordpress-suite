@@ -6,8 +6,8 @@
  *
  * @package Johns-Hopkins-Universal
  */
-$displaySettingsPage = get_page_by_path( 'display-settings', '', 'page' );
-$postTilesSettingsPage = get_page_by_path( 'post-tiles-settings', '', 'page' );
+$displaySettingsPage = jhu_uwpt_get_page_id_by_slug( 'display-settings' );
+$postTilesSettingsPage = jhu_uwpt_get_page_id_by_slug( 'post-tiles-settings' );
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
@@ -52,7 +52,7 @@ $postTilesSettingsPage = get_page_by_path( 'post-tiles-settings', '', 'page' );
 					<?php else: ?>
 					<?php endif ?>
 	<?php if( get_field('homepage_banner_size', $displaySettingsPage) != 'medium' && get_field('call_to_action_location', $displaySettingsPage) == 'header' || get_field('homepage_banner_size', $displaySettingsPage) != 'large' && get_field('call_to_action_location_no_banner', $displaySettingsPage) == 'header'): ?>
-<a class="btn btn-primary cta-button nav-cta" <?php if( get_field('external_button_url', $displaySettingsPage) == 1): ?>target="_blank" rel="noopener noreferrer"<?php else: ?><?php endif ?> href="<?php echo get_field('call_to_action_button_url', $displaySettingsPage) ?>"><?php echo get_field('call_to_action_button_text', $displaySettingsPage) ?></a>
+<a class="btn btn-primary cta-button nav-cta" <?php if( get_field('external_button_url', $displaySettingsPage) == 1): ?>target="_blank" rel="noopener noreferrer"<?php else: ?><?php endif ?> href="<?php echo esc_url( (string) get_field('call_to_action_button_url', $displaySettingsPage) ); ?>"><?php echo esc_html( (string) get_field('call_to_action_button_text', $displaySettingsPage) ); ?></a>
 <?php endif; ?>
 			</div>
 		</div>
@@ -70,7 +70,7 @@ $postTilesSettingsPage = get_page_by_path( 'post-tiles-settings', '', 'page' );
 					if( get_field('show_in_main_menu_1', $postTilesSettingsPage) || get_field('show_in_main_menu_2', $postTilesSettingsPage) || get_field('show_in_main_menu_3', $postTilesSettingsPage) || get_field('show_in_main_menu_4', $postTilesSettingsPage)): ?>
 					<li id="post-tiles-1-menu" class="menu-item menu-item-type-post_type menu-item-object-page" >
 					<a href="/<?php the_field('post_tiles_1_url', $postTilesSettingsPage)?>">
-						<?php the_field('post_tiles_1_title', $postTilesSettingsPage); ?>
+						<?php echo esc_html( (string) get_field('post_tiles_1_title', $postTilesSettingsPage) ); ?>
 					</a>
 					</li>
 						<?php else :?>
@@ -80,7 +80,7 @@ $postTilesSettingsPage = get_page_by_path( 'post-tiles-settings', '', 'page' );
 					if( get_field('show_in_main_menu_2', $postTilesSettingsPage)): ?>
 					<li id="post-tiles-2-menu" class="menu-item menu-item-type-post_type menu-item-object-page">
 					<a href="/<?php the_field('post_tiles_2_url', $postTilesSettingsPage)?>">
-						<?php the_field('post_tiles_2_title', $postTilesSettingsPage); ?>
+						<?php echo esc_html( (string) get_field('post_tiles_2_title', $postTilesSettingsPage) ); ?>
 					</a>
 					</li>
 						<?php else :?>
@@ -90,7 +90,7 @@ $postTilesSettingsPage = get_page_by_path( 'post-tiles-settings', '', 'page' );
 					if( get_field('show_in_main_menu_3', $postTilesSettingsPage)): ?>
 					<li id="post-tiles-3-menu" class="menu-item menu-item-type-post_type menu-item-object-page">
 					<a href="/<?php the_field('post_tiles_3_url', $postTilesSettingsPage)?>">
-						<?php the_field('post_tiles_3_title', $postTilesSettingsPage); ?>
+						<?php echo esc_html( (string) get_field('post_tiles_3_title', $postTilesSettingsPage) ); ?>
 					</a>
 					</li>
 						<?php else :?>
@@ -100,7 +100,7 @@ $postTilesSettingsPage = get_page_by_path( 'post-tiles-settings', '', 'page' );
 					if( get_field('show_in_main_menu_4', $postTilesSettingsPage)): ?>
 						<li id="post-tiles-4-menu" class="menu-item menu-item-type-post_type menu-item-object-page">
 					<a href="/<?php the_field('post_tiles_4_url', $postTilesSettingsPage)?>">
-						<?php the_field('post_tiles_4_title', $postTilesSettingsPage); ?>
+						<?php echo esc_html( (string) get_field('post_tiles_4_title', $postTilesSettingsPage) ); ?>
 					</a>
 					</li>
 						<?php else :?>
@@ -134,7 +134,7 @@ $postTilesSettingsPage = get_page_by_path( 'post-tiles-settings', '', 'page' );
 					<?php endif ?>
 			<?php if( get_field('homepage_banner_size', $displaySettingsPage) != 'medium' && get_field('call_to_action_location', $displaySettingsPage) == 'header' || get_field('homepage_banner_size', $displaySettingsPage) != 'large' && get_field('call_to_action_location_no_banner', $displaySettingsPage) == 'header'): ?>
 				<li>
-					    <a class="btn btn-primary cta-button nav-cta" <?php if( get_field('external_button_url', $displaySettingsPage) == 1): ?>target="_blank"<?php else: ?><?php endif ?> href="<?php echo get_field('call_to_action_button_url', $displaySettingsPage) ?>"><?php echo get_field('call_to_action_button_text', $displaySettingsPage) ?></a>
+					    <a class="btn btn-primary cta-button nav-cta" <?php if( get_field('external_button_url', $displaySettingsPage) == 1): ?>target="_blank"<?php else: ?><?php endif ?> href="<?php echo esc_url( (string) get_field('call_to_action_button_url', $displaySettingsPage) ); ?>"><?php echo esc_html( (string) get_field('call_to_action_button_text', $displaySettingsPage) ); ?></a>
 			</li>
 				<?php else: ?>
 					<?php endif ?>

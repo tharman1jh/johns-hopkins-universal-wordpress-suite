@@ -11,7 +11,7 @@
 		<div class="container py-5">
 			<div class="row">
 				<div class="col-lg-3"><a class="footer-logo" href="/"><img loading="lazy" src="<?php
-					$siteProfilePage = get_page_by_path( 'site-profile', '', 'page' );
+					$siteProfilePage = jhu_uwpt_get_page_id_by_slug( 'site-profile' );
 					bloginfo('template_url'); ?>/assets/img/JHU_logo_white.svg" width="227px" height="43px" alt="Johns Hopkins University Logo" /></a></div>
 				<?php
 					if( get_field('footer_location', $siteProfilePage)): ?>

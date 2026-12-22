@@ -2,16 +2,27 @@
 /site/*
 !/site/wp-content/
 
-# local/runtime
-/site/wp-content/database/.ht.sqlite
-/site/wp-content/database/.ht.sqlite-shm
-/site/wp-content/database/.ht.sqlite-wal
+# Local/runtime (WordPress Studio / SQLite / machine state) - not project source
+/site/wp-content/db.php
+/site/wp-content/database/
+/site/wp-content/mu-plugins/sqlite-database-integration/
+/site/wp-content/mu-plugins/99-studio-loader.php
+/site/wp-content/mu-plugins/99-studio-loader.local.php
+/site/wp-content/mu-plugins/99-studio-loader.local.json
+/site/wp-content/uploads/
+/site/wp-content/upgrade/
+/site/wp-content/cache/
 /site/wp-content/jhu-uwpt-errors.log
 /site/wp-content/debug.log
+*.log
 
 # Local deployment scripts (do not commit)
 /deploy-devsites.py
 /deploy-devsites.bat
+*.ps1
+
+# Dev-only tooling/config (not needed on server)
+/phpcs.xml.dist
 
 # Node / package artifacts
 node_modules/
@@ -34,7 +45,6 @@ __pycache__/
 **/*ai-prompt*
 **/*ai_prompt*
 
-# Local machine-specific Studio loader config (do not commit)
-/site/wp-content/mu-plugins/99-studio-loader.local.php
-/site/wp-content/mu-plugins/99-studio-loader.local.json
-
+# OS junk
+.DS_Store
+Thumbs.db

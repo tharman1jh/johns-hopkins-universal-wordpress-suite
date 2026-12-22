@@ -41,6 +41,14 @@ body{
 	background: #fff;
 	min-height: 85px;
 }
+.admin-bar .sticky-header{
+	top: var(--wp-admin--admin-bar--height, 32px);
+}
+@media screen and (max-width: 782px){
+	.admin-bar .sticky-header{
+		top: var(--wp-admin--admin-bar--height, 46px);
+	}
+}
 .logo-heading{
 	margin: 0;
 	line-height: inherit;
@@ -3656,7 +3664,7 @@ background-color: #000;
 }
 /*
 body, .overlay {
-    animation: fadeInAnimation ease 0.3s;
+    animation: fadeInAnimation ease 0.01s;
     animation-iteration-count: 1;
     animation-fill-mode: forwards;
 }
@@ -3710,7 +3718,7 @@ body, .overlay {
  
 @keyframes fadeInAnimation {
     0% {
-        opacity: 0;
+        opacity: 1;
       transform: translateY(-5px);
     }
     100% {
@@ -3743,9 +3751,7 @@ body, .overlay {
 	.sub-menu > li:hover > .submenu{
 		display: block;
 	}
-	#wpadminbar{
-		top: -32px !important;
-	}
+	/* wpadminbar uses default WordPress positioning */
 }	
 @media (max-width: 991px) {
 	.sub-menu .sub-menu{
@@ -3865,4 +3871,24 @@ body, .overlay {
 
 .hub-button {
 	margin: 0 auto !important;
+}
+
+
+/* JHU image box / feature box: square image mask (desktop max 550px) */
+.custom-image-box-container .img-container,
+.stories .img-container {
+  max-width: 550px;
+  aspect-ratio: 1 / 1;
+}
+.custom-image-box-container .img-container img,
+.stories .img-container img.img-fluid,
+.stories .img-container img.feature-image {
+  width: 100%;
+  height: 100%;
+  max-width: 550px;
+  max-height: 550px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+  display: block;
 }

@@ -11,11 +11,11 @@
  * @package Johns Hopkins Enterprise
  */
 get_header();
-$postTilesSettingsPage = get_page_by_path( 'post-tiles-settings', '', 'page' );
-$homePage = get_page_by_path( '/home', '', 'page' );
-$displaySettingsPage = get_page_by_path( 'display-settings', '', 'page' );
+$postTilesSettingsPage = jhu_uwpt_get_page_id_by_slug( 'post-tiles-settings' );
+$homePage = jhu_uwpt_get_page_id_by_slug( 'home' );
+$displaySettingsPage = jhu_uwpt_get_page_id_by_slug( 'display-settings' );
 ?>
-<div class="jumbotron <?php if( get_field('homepage_banner_size', $displaySettingsPage) ): ?><?php the_field('homepage_banner_size', $displaySettingsPage); else :?><?php endif; ?>" role="banner" aria-label="Site Banner">
+<div class="jumbotron <?php if( get_field('homepage_banner_size', $displaySettingsPage) ): ?><?php echo esc_attr( (string) get_field('homepage_banner_size', $displaySettingsPage) ); else :?><?php endif; ?>" role="banner" aria-label="Site Banner">
 		<div class="container-fluid">
 			<!--?php if( get_field('homepage_banner_image') == 1 ): ?-->
 			<?php if( get_field('banner_image', $displaySettingsPage) ): ?>
@@ -35,10 +35,10 @@ $displaySettingsPage = get_page_by_path( 'display-settings', '', 'page' );
 					<?php if( get_field('call_to_action_location', $displaySettingsPage) == 'banner' && get_field('homepage_banner_size', $displaySettingsPage) == 'large'): ?>
 					<div class="cta-wrap">
 						<?php if( get_field('call_to_action_pre-text', $displaySettingsPage)): ?>
-						<p class="cta-text"><?php echo get_field('call_to_action_pre-text', $displaySettingsPage) ?></p>
+						<p class="cta-text"><?php echo esc_html( (string) get_field('call_to_action_pre-text', $displaySettingsPage) ); ?></p>
 						<?php else: ?>
 						<?php endif ?>
-						<a class="btn btn-primary cta-button" <?php if( get_field('external_button_url', $displaySettingsPage) == 1): ?>target="_blank"<?php else: ?><?php endif ?> href="<?php echo get_field('call_to_action_button_url', $displaySettingsPage) ?>"><?php echo get_field('call_to_action_button_text', $displaySettingsPage) ?></a>
+						<a class="btn btn-primary cta-button" <?php if( get_field('external_button_url', $displaySettingsPage) == 1): ?>target="_blank"<?php else: ?><?php endif ?> href="<?php echo esc_url( (string) get_field('call_to_action_button_url', $displaySettingsPage) ); ?>"><?php echo esc_html( (string) get_field('call_to_action_button_text', $displaySettingsPage) ); ?></a>
 						</div>
 					<?php else: ?>
 					<?php endif ?>
@@ -56,7 +56,7 @@ $displaySettingsPage = get_page_by_path( 'display-settings', '', 'page' );
 	<section class="initiatives check-1">
 		<div class="inner-wrap">
 			<?php 
-			$postTilesSettingsPage = get_page_by_path( 'post-tiles-settings', '', 'page' );
+			$postTilesSettingsPage = jhu_uwpt_get_page_id_by_slug( 'post-tiles-settings' );
 			if( get_field('post_tiles_1_title', $postTilesSettingsPage)): ?>
 			<h3><a href="<?php the_field('post_tiles_1_url', $postTilesSettingsPage); ?>">
 				<?php the_field('post_tiles_1_title', $postTilesSettingsPage); ?>
@@ -326,20 +326,20 @@ $displaySettingsPage = get_page_by_path( 'display-settings', '', 'page' );
 					<div class="col-lg txt-container">
 						<h3><?php the_field('block_title_one'); ?></h3>
 						<hr class="short"/>
-						<p><?php the_field('block_content_one'); ?></p>
+						<p><?php echo wp_kses_post( (string) get_field('block_content_one') ); ?></p>
 						<?php if( get_field('block_link_1_external', $homePage) == 0):?>
 						<a href="<?php the_field('block_link_one'); ?>" class="btn btn-primary">
 							<?php if( get_field('block_link_text_one', $homePage) != ""):?>
-							<?php echo get_field('block_link_text_one'); ?>
+							<?php echo esc_html( (string) get_field('block_link_text_one') ); ?>
 							<?php else: ?>
 									 Learn More
 							<?php endif ?>
 						</a>
 						<?php endif ?>
 						<?php if( get_field('block_link_1_external', $homePage) == 1):?>
-						<a href="<?php the_field('block_external_link_one'); ?>" target="_blank" class="btn btn-primary ext">
+						<a href="<?php the_field('block_external_link_one'); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary ext">
 							<?php if( get_field('block_link_text_one', $homePage) != ""):?>
-							<?php echo get_field('block_link_text_one'); ?>
+							<?php echo esc_html( (string) get_field('block_link_text_one') ); ?>
 							<?php else: ?>
 									 Learn More
 							<?php endif ?>
@@ -356,20 +356,20 @@ $displaySettingsPage = get_page_by_path( 'display-settings', '', 'page' );
 					<div class="col-lg txt-container">
 						<h3><?php the_field('block_title_two'); ?></h3>
 						<hr class="short"/>
-						<p><?php the_field('block_content_two'); ?></p>
+						<p><?php echo wp_kses_post( (string) get_field('block_content_two') ); ?></p>
 						<?php if( get_field('block_link_2_external', $homePage) == 0):?>
 						<a href="<?php the_field('block_link_two'); ?>" class="btn btn-primary">
 							<?php if( get_field('block_link_text_two', $homePage) != ""):?>
-							<?php echo get_field('block_link_text_two'); ?>
+							<?php echo esc_html( (string) get_field('block_link_text_two') ); ?>
 							<?php else: ?>
 									 Learn More
 							<?php endif ?>
 						</a>
 						<?php endif ?>
 						<?php if( get_field('block_link_2_external', $homePage) == 1):?>
-						<a href="<?php the_field('block_external_link_two'); ?>" target="_blank" class="btn btn-primary ext">
+						<a href="<?php the_field('block_external_link_two'); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary ext">
 							<?php if( get_field('block_link_text_two', $homePage) != ""):?>
-							<?php echo get_field('block_link_text_two'); ?>
+							<?php echo esc_html( (string) get_field('block_link_text_two') ); ?>
 							<?php else: ?>
 									 Learn More
 							<?php endif ?>
@@ -386,20 +386,20 @@ $displaySettingsPage = get_page_by_path( 'display-settings', '', 'page' );
 					<div class="col-lg txt-container">
 						<h3><?php the_field('block_title_three'); ?></h3>
 						<hr class="short"/>
-						<p><?php the_field('block_content_three'); ?></p>
+						<p><?php echo wp_kses_post( (string) get_field('block_content_three') ); ?></p>
 						<?php if( get_field('block_link_3_external', $homePage) == 0):?>
 						<a href="<?php the_field('block_link_three'); ?>" class="btn btn-primary">
 							<?php if( get_field('block_link_text_three', $homePage) != ""):?>
-							<?php echo get_field('block_link_text_three'); ?>
+							<?php echo esc_html( (string) get_field('block_link_text_three') ); ?>
 							<?php else: ?>
 									 Learn More
 							<?php endif ?>
 						</a>
 						<?php endif ?>
 						<?php if( get_field('block_link_3_external', $homePage) == 1):?>
-						<a href="<?php the_field('block_external_link_three'); ?>" target="_blank" class="btn btn-primary ext">
+						<a href="<?php the_field('block_external_link_three'); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary ext">
 							<?php if( get_field('block_link_text_three', $homePage) != ""):?>
-							<?php echo get_field('block_link_text_three'); ?>
+							<?php echo esc_html( (string) get_field('block_link_text_three') ); ?>
 							<?php else: ?>
 									 Learn More
 							<?php endif ?>
@@ -416,20 +416,20 @@ $displaySettingsPage = get_page_by_path( 'display-settings', '', 'page' );
 					<div class="col-lg txt-container">
 						<h3><?php the_field('block_title_four'); ?></h3>
 						<hr class="short"/>
-						<p><?php the_field('block_content_four'); ?></p>
+						<p><?php echo wp_kses_post( (string) get_field('block_content_four') ); ?></p>
 						<?php if( get_field('block_link_4_external', $homePage) == 0):?>
 						<a href="<?php the_field('block_link_four'); ?>" class="btn btn-primary">
 							<?php if( get_field('block_link_text_four', $homePage) != ""):?>
-							<?php echo get_field('block_link_text_four'); ?>
+							<?php echo esc_html( (string) get_field('block_link_text_four') ); ?>
 							<?php else: ?>
 									 Learn More
 							<?php endif ?>
 						</a>
 						<?php endif ?>
 						<?php if( get_field('block_link_4_external', $homePage) == 1):?>
-						<a href="<?php the_field('block_external_link_four'); ?>" target="_blank" class="btn btn-primary ext">
+						<a href="<?php the_field('block_external_link_four'); ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary ext">
 							<?php if( get_field('block_link_text_four', $homePage) != ""):?>
-							<?php echo get_field('block_link_text_four'); ?>
+							<?php echo esc_html( (string) get_field('block_link_text_four') ); ?>
 							<?php else: ?>
 									 Learn More
 							<?php endif ?>
@@ -512,7 +512,7 @@ $displaySettingsPage = get_page_by_path( 'display-settings', '', 'page' );
 	<section class="initiatives check-1">
 		<div class="inner-wrap">
 			<?php 
-			$postTilesSettingsPage = get_page_by_path( 'post-tiles-settings', '', 'page' );
+			$postTilesSettingsPage = jhu_uwpt_get_page_id_by_slug( 'post-tiles-settings' );
 			if( get_field('post_tiles_1_title', $postTilesSettingsPage)): ?>
 			<h3><a href="<?php the_field('post_tiles_1_url', $postTilesSettingsPage); ?>">
 				<?php the_field('post_tiles_1_title', $postTilesSettingsPage); ?>

@@ -20,7 +20,11 @@ function edit({ attributes, setAttributes }) {
 	}
 
 	function onMediaSelected(media) {
-		setAttributes({ imgUrl: media.sizes.full.url });
+		const url =
+			(media && media.sizes && media.sizes.full && media.sizes.full.url) ||
+			(media && media.url) ||
+			'';
+		setAttributes({ imgUrl: url });
 	}
 
 	function onRemoveImage() {
@@ -53,19 +57,29 @@ function edit({ attributes, setAttributes }) {
 				<figure className="col-lg img-container">
 					<MediaUpload
 						onSelect={onMediaSelected}
+						allowedTypes={['image']}
+						value={imgUrl}
 						render={({ open }) => (
 							<>
-								<img
-									width="200"
-									height="200"
-									className="feature-image"
-									src={imgUrl}
-									alt="Block Featured Image"
-									onClick={open}
-								/>
-								<Button className="styled-btn remove" onClick={onRemoveImage}>
-									Remove Image
+								{imgUrl ? (
+									<img
+										width="200"
+										height="200"
+										className="feature-image"
+										src={imgUrl}
+										alt="Block Featured Image"
+										onClick={open}
+										style={{ cursor: 'pointer' }}
+									/>
+								) : null}
+								<Button className="styled-btn" onClick={open}>
+									{imgUrl ? 'Replace Image' : 'Select Image'}
 								</Button>
+								{imgUrl ? (
+									<Button className="styled-btn remove" onClick={onRemoveImage}>
+										Remove Image
+									</Button>
+								) : null}
 							</>
 						)}
 					/>
